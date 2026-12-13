@@ -117,6 +117,13 @@ Press Ctrl+C around the midpoint. Let the active invoices finish and run
 the same command again with the same database, ERP and namespace. PostgreSQL
 keeps the original run ID and completed work available for the resumed export.
 
+The [saved benchmark](evidence/bulk-benchmark.json) ran with 14 workers, 10%
+chaos and a 20 requests/sec ERP limit. It resumed from 514 saved decisions and
+completed all 1,000 in 21m 01s. Peak dispatch rates were 48 model requests per
+minute and 19 ERP requests per second. Restart repeated zero completed work.
+All 39 post-commit timeouts recovered the original action ID, and the ERP
+recorded zero duplicate actions or payment releases.
+
 ## Architecture
 
 - [Model adapter](harness/model.py) validates extracted fields.

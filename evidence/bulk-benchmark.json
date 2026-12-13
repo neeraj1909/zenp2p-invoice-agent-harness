@@ -1,0 +1,52 @@
+{
+  "active_wall_seconds": 1261.09,
+  "configured_chaos": 0.1,
+  "configured_erp_rps": 19,
+  "configured_model_rpm": 48,
+  "cost_inr": 14.71014,
+  "decisions": {
+    "completed": 1000
+  },
+  "decisions_sha256": "a40399f7d0e41f1a786210b679e6bfeb5f759afea62a725d75337391a14a31ab",
+  "duplicate_actions": 0,
+  "erp_actions": 1520,
+  "erp_chaos": {
+    "error_429": 112,
+    "error_503": 370,
+    "slow": 139,
+    "timeout_after_write": 39
+  },
+  "erp_chaos_seed": 7,
+  "erp_dispatches": 6690,
+  "erp_peak_1s": 19,
+  "erp_retry_after_checks": 112,
+  "erp_retry_after_violations": 0,
+  "erp_server_calls": 6690,
+  "erp_server_rate_limit_rps": 20,
+  "finalized_at_interrupt": 514,
+  "first_exit": 130,
+  "ideal_at_50_rpm_seconds": 1200.0,
+  "intents_at_interrupt": 781,
+  "invoices_with_model_dispatch": 1000,
+  "invoices_with_provider_response": 1000,
+  "max_per_invoice": {
+    "cost_inr": 0.01777,
+    "elapsed_seconds": 28.38,
+    "steps": 1,
+    "tokens": 1049
+  },
+  "model": "gpt-6-luna",
+  "model_dispatches": 1000,
+  "model_errors": {},
+  "model_peak_60s": 48,
+  "passed": true,
+  "payment_releases": 0,
+  "postcommit_504_recovered": 39,
+  "postresume_boundary_events_for_completed": 0,
+  "resume_exit": 0,
+  "resume_seconds": 612.66,
+  "runtime_over_ideal": 1.051,
+  "seconds_to_interrupt_exit": 648.43,
+  "source_revision": "3edba1a7df98c0bfce903cbd6e03b6275eee87ad",
+  "workers": 14
+}
