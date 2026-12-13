@@ -26,8 +26,9 @@ _HOLD_REASON = {"enum": [
 ]}
 _REJECTION_REASON = {"enum": ["duplicate", "vendor_inactive"]}
 _RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
-_MAX_ATTEMPTS = 5
+_MAX_ATTEMPTS = 7
 _ATTEMPT_TIMEOUT = 3.0
+_MAX_EXPONENTIAL_DELAY = 2.0
 Trace = Callable[[str, dict, dict], None]
 
 
@@ -270,7 +271,7 @@ class ERP:
                 return body
             if not last_error.retryable or attempt == _MAX_ATTEMPTS:
                 raise last_error from None
-            delay = max(0.1 * 2 ** (attempt - 1), retry_after)
+            delay = max(min(0.1 * 2 ** (attempt - 1), _MAX_EXPONENTIAL_DELAY), retry_after)
             if delay >= deadline - time.monotonic():
                 raise ERPError("deadline_exceeded", status=last_error.status, ambiguous=ambiguous) from None
             time.sleep(delay)

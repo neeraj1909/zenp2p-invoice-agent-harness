@@ -87,6 +87,18 @@ def test_erp_pacer_spaces_retries_and_traces_dispatch(clock):
     assert trace == [1_000_000_000, 2_000_000_000]
 
 
+def test_erp_recovers_after_a_burst_of_transient_failures(clock):
+    results = iter([
+        *[httpx.Response(503) for _ in range(6)],
+        httpx.Response(200, json={"results": []}),
+    ])
+
+    with ERP(_BASE_URL, transport=httpx.MockTransport(lambda request: next(results))) as client:
+        assert client.call("search_vendors", {"q": "A & B Trading"}, deadline=8) == {"results": []}
+
+    assert clock.sleeps == [0.1, 0.2, 0.4, 0.8, 1.6, 2.0]
+
+
 def test_retry_after_past_deadline_stops_without_another_request(clock):
     calls = []
 
