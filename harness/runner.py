@@ -225,6 +225,8 @@ def _summary(run_id: str, invoice_id: str, facts: dict) -> dict:
     invoice = facts["invoice"]
     vendor = facts["vendor"]
     total = invoice.get("invoice_total")
+    if type(total) not in (int, float) or (type(total) is float and not math.isfinite(total)):
+        total = None
     return {
         "invoice_id": invoice_id,
         "decision": decision,
@@ -232,7 +234,7 @@ def _summary(run_id: str, invoice_id: str, facts: dict) -> dict:
         "vendor_id": vendor["vendor_id"] if vendor else None,
         "po_number": invoice.get("po_number") or None,
         "invoice_number": invoice.get("invoice_number") or None,
-        "invoice_total": total if isinstance(total, (int, float)) and math.isfinite(total) else None,
+        "invoice_total": total,
         "actions": [],
         "run_id": run_id,
         **facts["usage"],
@@ -264,8 +266,16 @@ def _apply(
             action_type, _ = TOOLS[tool].action
             summary["actions"].append(f"{action_type}:{action_id}")
         except (ERPError, IntentConflict) as error:
-            trace("workflow", "action_failed", {"slot": slot, "tool": tool},
-                  {"code": error.code if isinstance(error, ERPError) else "intent_conflict"})
+            detail = {"code": error.code if isinstance(error, ERPError) else "intent_conflict"}
+            if isinstance(error, IntentConflict):
+                prior = next(
+                    (intent for intent in store.intents(run_id, invoice_id) if intent["slot"] == slot),
+                    None,
+                )
+                if prior and prior["receipt"] is not None:
+                    detail["prior_tool"] = prior["tool"]
+                    detail["prior_receipt"] = prior["receipt"]
+            trace("workflow", "action_failed", {"slot": slot, "tool": tool}, detail)
             summary["status"] = "failed"
             break
     return summary
@@ -309,14 +319,15 @@ def _process(
         summary = _summary(run_id, invoice_id, facts)
         DECISION_SCHEMA.validate(summary)
         prior_outcome = _event(recorded, "outcome")
+        outcome = None
         if prior_outcome is None or prior_outcome["status"] == "failed":
             summary = _apply(store, erp, run_id, invoice_id, facts, summary, budget, trace)
             summary["elapsed_seconds"] = round(time.monotonic() - budget.started, 3)
-            trace("workflow", "outcome", {}, {k: summary[k] for k in ("actions", "status", "elapsed_seconds")})
+            outcome = {k: summary[k] for k in ("actions", "status", "elapsed_seconds")}
         else:
             summary.update(prior_outcome)
         DECISION_SCHEMA.validate(summary)
-        store.finish(run_id, invoice_id, summary)
+        store.finish(run_id, invoice_id, summary, outcome=outcome)
         sys.stderr.write(json.dumps({
             "event": "invoice_finished", "run_id": run_id, "invoice_id": invoice_id,
             "decision": summary["decision"], "reason": summary["reason"], "status": summary["status"],
@@ -394,10 +405,9 @@ def _run_locked(settings, inputs, out, store, model, erp_url, run_id) -> None:
 def replay(settings, run_id: str, invoice_id: str) -> dict:
     """Recompute a saved decision from its recorded facts and action receipts."""
     store = Store(settings.database_url)
-    events = store.events(run_id, invoice_id)
+    events, final = store.replay_state(run_id, invoice_id)
     facts = _event(events, "ready")
     outcome = _event(events, "outcome")
-    final = store.get_final(run_id, invoice_id)
     if facts is None or outcome is None or final is None:
         raise ValueError("no complete trace for this run and invoice")
     decision = _summary(run_id, invoice_id, facts)

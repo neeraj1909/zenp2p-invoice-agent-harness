@@ -106,22 +106,40 @@ class Store:
 
     def get_final(self, run_id: str, invoice_id: str) -> dict[str, Any] | None:
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT decision FROM harness_decisions WHERE run_id = %s AND invoice_id = %s",
-                (run_id, invoice_id),
-            ).fetchone()
-            return row["decision"] if row else None
+            return self._read_final(conn, run_id, invoice_id)
 
-    def finish(self, run_id: str, invoice_id: str, decision: dict[str, Any]) -> None:
+    @staticmethod
+    def _read_final(conn: psycopg.Connection, run_id: str, invoice_id: str) -> dict[str, Any] | None:
+        row = conn.execute(
+            "SELECT decision FROM harness_decisions WHERE run_id = %s AND invoice_id = %s",
+            (run_id, invoice_id),
+        ).fetchone()
+        return row["decision"] if row else None
+
+    def finish(
+        self,
+        run_id: str,
+        invoice_id: str,
+        decision: dict[str, Any],
+        *,
+        outcome: dict[str, Any] | None = None,
+    ) -> None:
+        """Store the decision and its optional replay outcome in one transaction."""
         if decision.get("run_id") != run_id or decision.get("invoice_id") != invoice_id:
             raise ValueError("Decision identity must match the invoice and run")
         with self._connect() as conn:
-            conn.execute(
+            changed = conn.execute(
                 """INSERT INTO harness_decisions (run_id, invoice_id, decision) VALUES (%s, %s, %s)
                    ON CONFLICT (run_id, invoice_id) DO UPDATE SET decision = EXCLUDED.decision
-                   WHERE harness_decisions.decision->>'status' = 'failed'""",
+                   WHERE harness_decisions.decision->>'status' = 'failed'
+                         AND harness_decisions.decision IS DISTINCT FROM EXCLUDED.decision
+                   RETURNING run_id""",
                 (run_id, invoice_id, Jsonb(decision)),
-            )
+            ).fetchone()
+            if changed is not None:
+                if outcome is not None:
+                    self._append_trace(conn, run_id, invoice_id, "workflow", "outcome", {}, outcome)
+                return
             row = conn.execute(
                 """SELECT decision = %s AS matches FROM harness_decisions
                    WHERE run_id = %s AND invoice_id = %s""",
@@ -141,19 +159,43 @@ class Store:
     ) -> None:
         """Persist an ordered event. The caller supplies already-redacted JSON data."""
         with self._connect() as conn:
-            conn.execute(
-                """INSERT INTO harness_events (run_id, invoice_id, kind, name, request, result)
-                   VALUES (%s, %s, %s, %s, %s, %s)""",
-                (run_id, invoice_id, kind, name, Jsonb(request), Jsonb(result)),
-            )
+            self._append_trace(conn, run_id, invoice_id, kind, name, request, result)
+
+    @staticmethod
+    def _append_trace(
+        conn: psycopg.Connection,
+        run_id: str,
+        invoice_id: str,
+        kind: str,
+        name: str,
+        request: Any,
+        result: Any,
+    ) -> None:
+        conn.execute(
+            """INSERT INTO harness_events (run_id, invoice_id, kind, name, request, result)
+               VALUES (%s, %s, %s, %s, %s, %s)""",
+            (run_id, invoice_id, kind, name, Jsonb(request), Jsonb(result)),
+        )
 
     def events(self, run_id: str, invoice_id: str) -> list[dict[str, Any]]:
         with self._connect() as conn:
-            return conn.execute(
-                """SELECT kind, name, request, result FROM harness_events
-                   WHERE run_id = %s AND invoice_id = %s ORDER BY sequence""",
-                (run_id, invoice_id),
-            ).fetchall()
+            return self._read_events(conn, run_id, invoice_id)
+
+    @staticmethod
+    def _read_events(conn: psycopg.Connection, run_id: str, invoice_id: str) -> list[dict[str, Any]]:
+        return conn.execute(
+            """SELECT kind, name, request, result FROM harness_events
+               WHERE run_id = %s AND invoice_id = %s ORDER BY sequence""",
+            (run_id, invoice_id),
+        ).fetchall()
+
+    def replay_state(
+        self, run_id: str, invoice_id: str
+    ) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
+        """Read both pieces of replay state as of the same PostgreSQL snapshot."""
+        with self._connect() as conn:
+            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            return self._read_events(conn, run_id, invoice_id), self._read_final(conn, run_id, invoice_id)
 
     def intent(
         self, run_id: str, invoice_id: str, slot: str, tool: str, args: dict[str, Any]
