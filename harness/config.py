@@ -27,6 +27,8 @@ class Settings:
     llm_max_output_tokens: int = 1024
     llm_temperature: float | None = None
     llm_reasoning_effort: str | None = None
+    model_requests_per_minute: int = 0
+    erp_requests_per_second: int = 0
 
 
 def load_settings(env_file: Path = Path(".env")) -> Settings:
@@ -48,8 +50,8 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
             raise ValueError(f"{name} must be a nonnegative INR amount")
         return amount
 
-    workers = _positive_int("WORKERS", value("WORKERS", "4"))
-    max_output_tokens = _positive_int(
+    workers = _integer("WORKERS", value("WORKERS", "4"))
+    max_output_tokens = _integer(
         "LLM_MAX_OUTPUT_TOKENS", value("LLM_MAX_OUTPUT_TOKENS", "1024")
     )
     raw_temperature = value("LLM_TEMPERATURE")
@@ -86,14 +88,21 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         llm_max_output_tokens=max_output_tokens,
         llm_temperature=temperature,
         llm_reasoning_effort=value("LLM_REASONING_EFFORT") or default_reasoning_effort,
+        model_requests_per_minute=_integer(
+            "MODEL_REQUESTS_PER_MINUTE", value("MODEL_REQUESTS_PER_MINUTE", "0"), minimum=0
+        ),
+        erp_requests_per_second=_integer(
+            "ERP_REQUESTS_PER_SECOND", value("ERP_REQUESTS_PER_SECOND", "0"), minimum=0
+        ),
     )
 
 
-def _positive_int(name: str, raw: str) -> int:
+def _integer(name: str, raw: str, *, minimum: int = 1) -> int:
+    constraint = "positive" if minimum else "nonnegative"
     try:
         number = int(raw)
     except ValueError:
-        raise ValueError(f"{name} must be a positive integer") from None
-    if number <= 0:
-        raise ValueError(f"{name} must be a positive integer")
+        raise ValueError(f"{name} must be a {constraint} integer") from None
+    if number < minimum:
+        raise ValueError(f"{name} must be a {constraint} integer")
     return number

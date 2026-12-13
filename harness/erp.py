@@ -13,6 +13,8 @@ import time
 import httpx
 from jsonschema import Draft202012Validator
 
+from harness.pacing import Pacer, PaceTimeout
+
 
 _TEXT = {"type": "string", "minLength": 1, "pattern": r"\S"}
 _INVOICE_ID = {"type": "string", "pattern": r"^INV-[A-Z0-9]+\Z"}
@@ -162,7 +164,10 @@ def _decode_response(tool: Tool, response: httpx.Response) -> dict | None:
 
 
 class ERP:
-    def __init__(self, base_url: str, *, transport: httpx.BaseTransport | None = None) -> None:
+    def __init__(
+        self, base_url: str, *, transport: httpx.BaseTransport | None = None,
+        requests_per_second: int = 0,
+    ) -> None:
         try:
             url = httpx.URL(base_url)
         except httpx.InvalidURL:
@@ -174,6 +179,7 @@ class ERP:
         self._http = httpx.Client(
             base_url=url, transport=transport, follow_redirects=False, trust_env=False,
         )
+        self._pacer = Pacer(1 / requests_per_second) if requests_per_second else None
 
     def __enter__(self) -> ERP:
         return self
@@ -214,12 +220,18 @@ class ERP:
         ambiguous = False
 
         for attempt in range(1, _MAX_ATTEMPTS + 1):
+            if self._pacer is not None:
+                try:
+                    self._pacer.wait(deadline)
+                except PaceTimeout:
+                    raise ERPError("deadline_exceeded", ambiguous=ambiguous) from None
             started = time.monotonic()
             remaining = deadline - started
             if remaining <= 0:
                 raise ERPError("deadline_exceeded", ambiguous=ambiguous) from None
             retry_after = 0.0
             try:
+                dispatch_ns = time.monotonic_ns()
                 response = self._http.request(
                     tool.method, path, params=params, headers=headers,
                     json=args if writing else None, timeout=min(_ATTEMPT_TIMEOUT, remaining),
@@ -247,7 +259,10 @@ class ERP:
                     "ambiguous": ambiguous, "retry_after_seconds": retry_after,
                 }
             if trace:
-                request = {"method": tool.method, "path": path, "args": dict(args), "attempt": attempt}
+                request = {
+                    "method": tool.method, "path": path, "args": dict(args),
+                    "attempt": attempt, "dispatch_ns": dispatch_ns,
+                }
                 if writing:
                     request["idempotency_key"] = key
                 trace(name, request, result)

@@ -5,10 +5,13 @@ import json
 import math
 from decimal import Decimal
 from pathlib import Path
-from typing import TYPE_CHECKING, TypedDict
+from time import monotonic, monotonic_ns
+from typing import TYPE_CHECKING, NotRequired, TypedDict
 
 import httpx
 from jsonschema import Draft202012Validator
+
+from harness.pacing import Pacer, PaceTimeout
 
 if TYPE_CHECKING:
     from .config import Settings
@@ -63,6 +66,9 @@ class ExtractionResult(TypedDict):
     tokens: int
     cost_inr: float
     error: str | None
+    dispatch_ns: NotRequired[int]
+    input_tokens: NotRequired[int]
+    output_tokens: NotRequired[int]
 
 
 class Model:
@@ -87,6 +93,8 @@ class Model:
         self._model = settings.llm_model
         self._api_key = settings.llm_api_key
         self._transport = transport
+        rate = settings.model_requests_per_minute
+        self._pacer = Pacer(60 / rate) if rate else None
         try:
             base_url = httpx.URL(settings.llm_base_url.rstrip("/"))
         except httpx.InvalidURL:
@@ -147,17 +155,22 @@ class Model:
     def estimate(self, text: str, repair: str | None = None) -> tuple[int, float]:
         return self._estimate_payload(self._payload(text, repair))
 
-    async def _request(self, payload: dict, timeout: float) -> httpx.Response:
-        async with asyncio.timeout(timeout):
-            async with httpx.AsyncClient(
-                transport=self._transport,
-                timeout=timeout,
-                trust_env=False,
-            ) as client:
+    async def _request(
+        self, payload: dict, deadline: float, result: ExtractionResult,
+    ) -> httpx.Response:
+        async with httpx.AsyncClient(transport=self._transport, trust_env=False) as client:
+            if self._pacer is not None:
+                self._pacer.wait(deadline)
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise PaceTimeout("request deadline exceeded")
+            async with asyncio.timeout(remaining):
+                result["dispatch_ns"] = monotonic_ns()
                 return await client.post(
                     self._endpoint,
                     json=payload,
                     headers={"Authorization": f"Bearer {self._api_key}"},
+                    timeout=remaining,
                 )
 
     def extract(
@@ -171,6 +184,7 @@ class Model:
                 "error": "model_timeout",
             }
 
+        deadline = monotonic() + timeout
         payload = self._payload(text, repair)
         reserved_tokens, reserved_cost = self._estimate_payload(payload)
         result: ExtractionResult = {
@@ -180,7 +194,10 @@ class Model:
             "error": None,
         }
         try:
-            response = asyncio.run(self._request(payload, timeout))
+            response = asyncio.run(self._request(payload, deadline, result))
+        except PaceTimeout:
+            result.update(tokens=0, cost_inr=0.0, error="model_timeout")
+            return result
         except (TimeoutError, httpx.TimeoutException):
             result["error"] = "model_timeout"
             return result
@@ -195,6 +212,8 @@ class Model:
         usage = _usage(envelope)
         if usage is not None:
             input_tokens, output_tokens = usage
+            result["input_tokens"] = input_tokens
+            result["output_tokens"] = output_tokens
             result["tokens"] = input_tokens + output_tokens
             result["cost_inr"] = self._cost(input_tokens, output_tokens)
 
@@ -232,6 +251,11 @@ def _finite_float(value: str) -> float:
     return number
 
 
+def _finite_int(value: str) -> int:
+    _finite_float(value)
+    return int(value)
+
+
 def _extraction(envelope: dict) -> tuple[dict | None, str | None]:
     if envelope.get("status") == "incomplete":
         return None, "model_output_incomplete"
@@ -262,6 +286,7 @@ def _extraction(envelope: dict) -> tuple[dict | None, str | None]:
         data = json.loads(
             "".join(output_parts),
             parse_float=_finite_float,
+            parse_int=_finite_int,
             parse_constant=_finite_float,
         )
         if EXTRACTION_VALIDATOR.is_valid(data):

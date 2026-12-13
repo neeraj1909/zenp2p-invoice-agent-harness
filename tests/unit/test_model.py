@@ -20,6 +20,7 @@ def settings(**overrides):
             "llm_max_output_tokens": 1024,
             "llm_temperature": None,
             "llm_reasoning_effort": None,
+            "model_requests_per_minute": 0,
             **overrides,
         }
     )
@@ -88,9 +89,13 @@ def test_extraction_sends_strict_read_only_request_and_records_usage():
     assert (
         model.estimate(invoice, "model_output_invalid")[0] > model.estimate(invoice)[0]
     )
-    assert model.extract(invoice, timeout=1, repair="model_output_invalid") == {
+    result = model.extract(invoice, timeout=1, repair="model_output_invalid")
+    assert result.pop("dispatch_ns") > 0
+    assert result == {
         "data": fields,
         "tokens": 680,
+        "input_tokens": 600,
+        "output_tokens": 80,
         "cost_inr": pytest.approx(0.01),
         "error": None,
     }
@@ -126,6 +131,21 @@ def test_unusable_output_has_no_facts_and_preserves_usage(status, content, error
     assert result["data"] is None
     assert result["error"] == error
     assert result["tokens"] == 680
+
+
+def test_invoice_number_outside_finite_float_range_is_rejected():
+    fields = invoice_fields()
+    fields["invoice_total"] = 10**400
+
+    def handle(_request):
+        return httpx.Response(
+            200, json=envelope([{"type": "output_text", "text": json.dumps(fields)}])
+        )
+
+    model = Model(settings(), transport=httpx.MockTransport(handle))
+    result = model.extract("invoice", timeout=1)
+    assert result["data"] is None
+    assert result["error"] == "model_output_invalid"
 
 
 def test_missing_usage_reserves_the_request_and_discards_facts():
@@ -176,4 +196,16 @@ def test_timeout_interrupts_the_http_call():
     result = model.extract("invoice", timeout=0.05)
     assert interrupted == [True]
     assert result["error"] == "model_timeout"
+    assert result["dispatch_ns"] > 0
     assert (result["tokens"], result["cost_inr"]) == model.estimate("invoice")
+
+
+def test_model_pacing_deadline_prevents_dispatch():
+    def handle(_request):
+        pytest.fail("request exceeded the model pacing deadline")
+
+    model = Model(settings(model_requests_per_minute=60), transport=httpx.MockTransport(handle))
+    result = model.extract("invoice", timeout=0.1)
+    assert result["error"] == "model_timeout"
+    assert result["tokens"] == 0
+    assert "dispatch_ns" not in result

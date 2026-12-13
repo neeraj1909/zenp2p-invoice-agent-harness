@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from harness import erp as erp_module
+from harness import erp as erp_module, pacing
 from harness.erp import ERP, ERPError
 
 
@@ -37,7 +37,11 @@ def clock(monkeypatch):
         clock.sleeps.append(delay)
         clock.now += delay
 
-    monkeypatch.setattr(erp_module, "time", SimpleNamespace(monotonic=lambda: clock.now, sleep=sleep))
+    monkeypatch.setattr(erp_module, "time", SimpleNamespace(
+        monotonic=lambda: clock.now, monotonic_ns=lambda: round(clock.now * 1e9), sleep=sleep,
+    ))
+    monkeypatch.setattr(pacing, "monotonic", lambda: clock.now)
+    monkeypatch.setattr(pacing, "sleep", sleep)
     return clock
 
 
@@ -66,6 +70,21 @@ def test_rate_limit_and_postcommit_timeout_keep_identical_body_and_key(clock):
     assert clock.sleeps == [2.0, 0.2]
     assert [result["status"] for _, _, result in events] == [429, 504, 200]
     assert events[1][2]["ambiguous"]
+
+
+def test_erp_pacer_spaces_retries_and_traces_dispatch(clock):
+    results = iter([httpx.Response(503), httpx.Response(200, json={"results": []})])
+    trace = []
+
+    with ERP(
+        _BASE_URL, requests_per_second=1, transport=httpx.MockTransport(lambda request: next(results))
+    ) as client:
+        client.call(
+            "search_vendors", {"q": "A & B Trading"}, deadline=4,
+            trace=lambda name, request, result: trace.append(request["dispatch_ns"]),
+        )
+
+    assert trace == [1_000_000_000, 2_000_000_000]
 
 
 def test_retry_after_past_deadline_stops_without_another_request(clock):

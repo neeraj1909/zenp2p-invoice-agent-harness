@@ -373,7 +373,7 @@ def run_batch(settings, invoices: Path, out: Path, *, model=None) -> str:
 
 def _run_locked(settings, inputs, out, store, model, erp_url, run_id) -> None:
     order = IdentityOrder()
-    with store.batch_lock(run_id), ERP(erp_url) as erp:
+    with store.batch_lock(run_id), ERP(erp_url, requests_per_second=settings.erp_requests_per_second) as erp:
         with ThreadPoolExecutor(max_workers=settings.workers) as workers:
             futures = [
                 workers.submit(
