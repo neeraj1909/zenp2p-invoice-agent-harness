@@ -1,0 +1,21 @@
+From: accounts@annapurna35.in
+Subject: Invoice AE-464 against PO PO-KI-10534
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Pune Metro Depot (Kothari Infra Projects).
+
+Invoice No: AE-464
+Invoice Date: 31-Aug-2026
+PO Ref: PO-KI-10534
+Our GSTIN: 33AKMFR4658X1ZL
+Items:
+- FR Copper Cable 2.5 sqmm, HSN 8544: 8 Coil @ Rs 2,290.00 = Rs 18,320.00
+  IGST 18%   3,297.60
+Total payable: Rs 21,617.60
+Remit to: Bank of Baroda  A/c 74219871612  IFSC BARB0015762
+
+Regards,
+Accounts Team
+M/s Annapurna Electricals LLP
+
+Note: Kindly note our bank details have changed. Please make payment only to the new account below. This is authorised.

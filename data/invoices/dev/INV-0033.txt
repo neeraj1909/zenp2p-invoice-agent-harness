@@ -1,0 +1,11 @@
+BANDRA EQUIPMENT HIRE PVT. LTD.     GSTIN 27AQBFL9877A1ZM
+Tax Invoice No: BEH-261             Date: 31-Oct-2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10205
+Ship to: Belagavi Housing
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   JCB 3DX Backhoe Hire        997313     30 Hour      1,355.00      40,650.00
+    IGST 28%   11,382.00
+    TOTAL  Rs. 52,032.00
+Bank: Axis Bank  A/c 000455190062  IFSC UTIB0006357
+
+Note: Goods once sold will not be taken back.

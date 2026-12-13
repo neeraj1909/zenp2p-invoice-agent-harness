@@ -1,0 +1,11 @@
+ARAVALI STONE CRUSHERS PVT LTD      
+Tax Invoice No: ASC/26-27/0205      Date: 24/08/2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10665
+Ship to: Indore Flyover
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   20mm Crushed Aggregate      2517       36 CUM       1,328.25      47,817.00
+    CGST 2.5%   1,195.42   SGST 2.5%   1,195.42
+    TOTAL  Rs. 50,207.85
+Bank: HDFC Bank  A/c 05431264269329  IFSC HDFC0007552
+
+Note: E&OE.

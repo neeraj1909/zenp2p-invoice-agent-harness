@@ -1,0 +1,19 @@
+From: accounts@shreeganeshcements.in
+Subject: Invoice SGC-573 against PO PO-KI-10549
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Pune Metro Depot (Kothari Infra Projects).
+
+Invoice No: SGC-573
+Invoice Date: 31-Oct-2026
+PO Ref: PO-KI-10549
+Our GSTIN: 27AAJCS4471K1Z2
+Items:
+- PPC Cement, HSN 2523: 400 Bag @ Rs 372.75 = Rs 149100.00
+  CGST 9%   13419.00   SGST 9%   13419.00
+Total payable: Rs 175938.00
+Remit to: HDFC Bank  A/c 50200011223344  IFSC HDFC0000123
+
+Regards,
+Accounts Team
+M/s Shree Ganesh Cements Pvt Ltd

@@ -1,0 +1,8 @@
+VINDHYA PIPES & FITTINGS PVT. LTD.  GSTIN 23AOVCV5866K1Z1
+Tax Invoice No: VPF/00604/26-27     Date: 10-Oct-2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10217
+Ship to: Nashik Ring Road
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   CPVC Pipe 25mm              3917       15 Nos         400.00       6,000.00
+    IGST 18%   1,080.00
+    TOTAL  Rs. 7,080.00

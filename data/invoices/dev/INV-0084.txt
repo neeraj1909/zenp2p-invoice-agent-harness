@@ -1,0 +1,9 @@
+SAI KRISHNA PIPES & FITTINGS PVT. LTD.GSTIN 33AYPFT9365A1Z1
+Tax Invoice No: SKPF-542            Date: 2026-10-08
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10321
+Ship to: Belagavi Housing
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   CPVC Pipe 25mm              3917        6 Nos         500.00        3000.00
+    IGST 18%   540.00
+    TOTAL  Rs. 3540.00
+Bank: Bank of Baroda  A/c 132579024955  IFSC BARB0863257

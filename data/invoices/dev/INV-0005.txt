@@ -1,0 +1,11 @@
+GALAXY CONSTRUCTION SUPPLIES PVT LTDGSTIN 23AMQFY6014B1ZM
+Tax Invoice No: QB/269              Date: 22/08/2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10224
+Ship to: Indore Flyover
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Ready Mix Concrete M25      3824        5 CUM       5,245.00      26,225.00
+    IGST 18%   4,720.50
+    TOTAL  Rs. 30,945.50
+Bank: Bank of Baroda  A/c 79688619509  IFSC BARB0001812
+
+Note: E&OE.

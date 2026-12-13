@@ -1,0 +1,19 @@
+From: accounts@mahanadi59.in
+Subject: Invoice ME-110 against PO PO-DB-10230
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Vijayawada Bridge (Deccan Buildcon).
+
+Invoice No: ME-110
+Invoice Date: 2026-09-10
+PO Ref: PO-DB-10230
+Our GSTIN: 23AVGFR8855K1ZH
+Items:
+- JCB 3DX Backhoe Hire, HSN 997313: 60 Hour @ Rs 1,165.00 = Rs 69,900.00
+  IGST 18%   12,582.00
+Total payable: Rs 82,482.00
+Remit to: Canara Bank  A/c 396789019033  IFSC CNRB0003348
+
+Regards,
+Accounts Team
+M/s Mahanadi Earthmovers LLP

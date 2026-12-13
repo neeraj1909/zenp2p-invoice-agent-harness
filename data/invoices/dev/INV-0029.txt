@@ -1,0 +1,9 @@
+CHAMUNDI TMT INDUSTRIES PVT. LTD.   
+Tax Invoice No: CTI-258             Date: 06/10/2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10321
+Ship to: Indore Flyover
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   TMT Bar Fe500D 12mm         7214        8 MT       53,695.00    4,29,560.00
+    IGST 18%   77,320.80
+    TOTAL  Rs. 5,06,880.80
+Bank: ICICI Bank  A/c 25830942290116  IFSC ICIC0002397

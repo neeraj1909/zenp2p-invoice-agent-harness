@@ -1,0 +1,9 @@
+ANAND CEMENT AGENCIES PRIVATE LIMITEDGSTIN 37ASVFQ9577A1Z2
+Tax Invoice No: ACA/00288/26-27     Date: 2026-09-22
+Bill to: Narmada Constructions     Your PO: PO-NC-10522
+Ship to: Vadodara Campus
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   OPC 53 Grade Cement         2523      150 Bag         395.00      59,250.00
+    IGST 18%   10,665.00
+    TOTAL  Rs. 69,915.00
+Bank: Canara Bank  A/c 12096412758583  IFSC CNRB0007981

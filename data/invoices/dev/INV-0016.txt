@@ -1,0 +1,9 @@
+NAVKAR PAINTS TRADERS               GSTIN 36AVHCA9867T1ZT
+Tax Invoice No: NPT/26-27/0329      Date: 30-Oct-2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10131
+Ship to: Pune Metro Depot
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Exterior Emulsion 20L       3208        8 Bucket    5,305.00      42,440.00
+    IGST 18%   7,639.20
+    TOTAL  Rs. 50,079.20
+Bank: Canara Bank  A/c 261120049815  IFSC CNRB0008084

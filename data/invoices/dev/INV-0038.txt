@@ -1,0 +1,19 @@
+From: accounts@sri25.in
+Subject: Invoice SVCI/26-27/0661 against PO PO-NC-10174
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Vadodara Campus (Narmada Constructions).
+
+Invoice No: SVCI/26-27/0661
+Invoice Date: 05/11/2026
+PO Ref: PO-NC-10174
+Our GSTIN: 33ANGFV7277X1ZY
+Items:
+- MCB 32A DP, HSN 8536: 22 Nos @ Rs 500.00 = Rs 11,000.00
+  IGST 18%   1,980.00
+Total payable: Rs 12,980.00
+Remit to: Kotak Mahindra Bank  A/c 01697047992768  IFSC KKBK0002311
+
+Regards,
+Accounts Team
+Sri Venkateswara Cables Industries

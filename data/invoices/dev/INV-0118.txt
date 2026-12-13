@@ -1,0 +1,9 @@
+ANNAPURNA ELECTRICALS LLP           GSTIN 33AKMFR4658X1ZL
+Tax Invoice No: AE/00473/26-27      Date: 25/08/2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-10376
+Ship to: Warangal Hospital
+Sl  Descr~ption    H#N   Q%y   R@te   Am0unt
+1   ##### ####  ####  ###  ##.#~  ###,###.##
+    [OCR: low confidence, 61% of characters unreadable]
+    T0TAL  Rs. ##,##,###.##
+Bank: Canara Bank  A/c 97907872818023  IFSC CNRB0006618

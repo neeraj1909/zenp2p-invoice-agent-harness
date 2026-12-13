@@ -1,0 +1,8 @@
+SHREE GANESH CEMENTS PVT. LTD.      
+Tax Invoice No: SGC/2026/569        Date: 2026-10-10
+Bill to: Narmada Constructions     Your PO: PO-NC-10169
+Ship to: Ahmedabad BRTS
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   PPC Cement                  2523      200 Bag         335.00      67,000.00
+    IGST 18%   12,060.00
+    TOTAL  Rs. 79,060.00

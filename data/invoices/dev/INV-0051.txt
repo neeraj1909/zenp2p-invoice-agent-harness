@@ -1,0 +1,9 @@
+YAMUNA AGGREGATES LLP               GSTIN 33AMJFR8462K1ZI
+Tax Invoice No: YA/26-27/0459       Date: 18/11/2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10243
+Ship to: Ahmedabad BRTS
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   20mm Crushed Aggregate      2517       20 CUM        1390.00       27800.00
+    IGST 5%   1390.00
+    TOTAL  Rs. 29190.00
+Bank: Axis Bank  A/c 552812172211  IFSC UTIB0003958

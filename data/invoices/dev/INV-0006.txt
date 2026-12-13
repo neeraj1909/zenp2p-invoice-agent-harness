@@ -1,0 +1,21 @@
+From: accounts@hanuman40.in
+Subject: Invoice HCS-195 against PO PO-DB-10208
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Warangal Hospital (Deccan Buildcon).
+
+Invoice No: HCS-195
+Invoice Date: 2026-09-06
+PO Ref: PO-DB-10208
+Our GSTIN: 27AZKFE7676A1ZL
+Items:
+- Masonry Labour, HSN 998519: 60 Man-day @ Rs 830.00 = Rs 49,800.00
+  IGST 18%   8,964.00
+Total payable: Rs 58,764.00
+Remit to: HDFC Bank  A/c 31641604097  IFSC HDFC0008118
+
+Regards,
+Accounts Team
+Hanuman Construction Services Pvt Ltd
+
+Note: Subject to Pune jurisdiction.

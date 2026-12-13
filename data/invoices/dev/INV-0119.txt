@@ -1,0 +1,10 @@
+  SHRI GANESH CEMENT WORKS   GSTIN:27ABHFS9902P1Z6
+  TAX lnvoice   No.INV-304    Dt.05/12/2026
+  Buyer : DECCAN BUILDCON  P.O.No : PO-DB-10606
+  Descrlption   HSN/SAC   Qty   Rate   Amount
+  OPC 53 Grade Cement  2523  40BAG  361.00  14440.00
+  IGST 18% 2599.20
+  T0tal Rs 17039.20
+  BANK BANK OF BARODA  A/C 33870200001187  IFSC BARB0KOTHRU
+
+Note: Subject to Pune jurisdiction.

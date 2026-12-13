@@ -1,0 +1,9 @@
+M/S KANHA MANPOWER SERVICES PVT LTD 
+Tax Invoice No: kms-2026-629        Date: 30/09/2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10247
+Ship to: Nashik Ring Road
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Bar Bending Labour          998519     57 Man-day     930.00      53,010.00
+    IGST 18%   9,541.80
+    TOTAL  Rs. 62,551.80
+Bank: HDFC Bank  A/c 29102722118  IFSC HDFC0003337

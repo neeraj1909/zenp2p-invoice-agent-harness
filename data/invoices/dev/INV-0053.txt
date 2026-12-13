@@ -1,0 +1,19 @@
+From: accounts@venkata36.in
+Subject: Invoice VPE/00284/26-27 against PO PO-KI-10501
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Belagavi Housing (Kothari Infra Projects).
+
+Invoice No: VPE/00284/26-27
+Invoice Date: 15-Oct-2026
+PO Ref: PO-KI-10501
+Our GSTIN: 23AVEFL1381E1ZW
+Items:
+- CPVC Pipe 25mm, HSN 3917: 20 Nos @ Rs 425.00 = Rs 8500.00
+  IGST 18%   1530.00
+Total payable: Rs 10030.00
+Remit to: ICICI Bank  A/c 60447850726320  IFSC ICIC0006946
+
+Regards,
+Accounts Team
+VENKATA PLAST ENTERPRISES

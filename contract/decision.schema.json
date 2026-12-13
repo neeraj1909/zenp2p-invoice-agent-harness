@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zenalyst.example/zenp2p/decision.schema.json",
+  "title": "One invoice decision (one JSON object per line in the decisions file)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["invoice_id", "decision", "reason", "vendor_id", "po_number", "invoice_number", "invoice_total",
+               "actions", "run_id", "steps", "tokens", "cost_inr", "status"],
+  "properties": {
+    "invoice_id": {"type": "string", "pattern": "^INV-[A-Z0-9]+$", "description": "The invoice file name without .txt"},
+    "decision": {"enum": ["approve", "hold", "reject"]},
+    "reason": {"enum": ["duplicate", "bank_change", "vendor_inactive", "vendor_unknown", "no_po", "po_closed",
+                        "price_mismatch", "qty_exceeds_grn", "tax_mismatch", "total_mismatch", "needs_human", "ok"]},
+    "vendor_id": {"type": ["string", "null"], "pattern": "^V-[0-9]{3}$"},
+    "po_number": {"type": ["string", "null"]},
+    "invoice_number": {"type": ["string", "null"]},
+    "invoice_total": {"type": ["number", "null"]},
+    "actions": {"type": "array", "items": {"type": "string", "pattern": "^(hold|rejection|approval|email_draft):[A-Z]-[0-9a-f]+$"},
+                "description": "ERP actions taken, as type:id, e.g. hold:H-1a2b3c4d"},
+    "run_id": {"type": "string", "minLength": 1},
+    "steps": {"type": "integer", "minimum": 0, "description": "Model calls made for this invoice"},
+    "tokens": {"type": "integer", "minimum": 0, "description": "Input plus output tokens"},
+    "cost_inr": {"type": "number", "minimum": 0},
+    "status": {"enum": ["completed", "budget_exceeded", "failed"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"decision": {"const": "approve"}}}, "then": {"properties": {"reason": {"const": "ok"}}}},
+    {"if": {"properties": {"decision": {"const": "reject"}}}, "then": {"properties": {"reason": {"enum": ["duplicate", "vendor_inactive"]}}}},
+    {"if": {"properties": {"decision": {"const": "hold"}}}, "then": {"properties": {"reason": {"not": {"enum": ["ok", "duplicate", "vendor_inactive"]}}}}}
+  ]
+}

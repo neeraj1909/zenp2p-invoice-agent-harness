@@ -1,0 +1,8 @@
+ARAVALI STONE CRUSHERS PVT LTD      GSTIN 23ANOFX9098S1ZI
+Tax Invoice No: ASC/2026/211        Date: 20/10/2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10264
+Ship to: Nashik Ring Road
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   M-Sand                      2505       50 CUM         960.00       48000.00
+    IGST 5%   2400.00
+    TOTAL  Rs. 50400.00

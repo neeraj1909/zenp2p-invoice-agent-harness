@@ -1,0 +1,9 @@
+ANAND MANPOWER SERVICES PRIVATE LIMITEDGSTIN 24AEZCN9206Z1ZZ
+Tax Invoice No: INV-452             Date: 19/10/2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-10294
+Ship to: Gachibowli Towers
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Masonry Labour              998519     15 Man-day     660.00       9,900.00
+    IGST 18%   1,782.00
+    TOTAL  Rs. 16,182.00
+Bank: Bank of Baroda  A/c 07345524328518  IFSC BARB0863523

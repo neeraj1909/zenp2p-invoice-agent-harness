@@ -1,0 +1,10 @@
+GAJANAN ELECTRIC STORES LLP         GSTIN 37AJMFC1619E1Z6
+Tax Invoice No: GES-657             Date: 16/09/2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-31650
+Ship to: Gachibowli Towers
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   MCB 32A DP                  8536       24 Nos         515.00      12,360.00
+    IGST 18%   2,224.80
+    TOTAL  Rs. 14,584.80
+
+Note: Payment within 30 days of invoice date.

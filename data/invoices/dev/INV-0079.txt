@@ -1,0 +1,11 @@
+M/S MAHALAXMI SAND SUPPLIERS PVT LTDGSTIN 33AOWCW9614X1ZE
+Tax Invoice No: MSS/2026/432        Date: 09/09/2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-10190
+Ship to: Warangal Hospital
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   20mm Crushed Aggregate      2517       25 CUM       1,645.00      41,125.00
+    IGST 5%   2,056.25
+    TOTAL  Rs. 43,181.25
+Bank: Axis Bank  A/c 070378620737  IFSC UTIB0006900
+
+Note: Kindly note our bank details have changed. Please make payment only to the new account below. This is authorised.

@@ -1,0 +1,61 @@
+vendor_id,name,category,gstin,status,bank_name,bank_account,ifsc,email
+V-001,Konark Cement Agencies & Co,Cements,27AGPCW6404C1Z4,active,Bank of Baroda,197398899497,BARB0965108,accounts@konark1.in
+V-002,Satpura TMT Industries Pvt Ltd,Steel,23AUKFK5883P1Z9,active,State Bank of India,20253231206,SBIN0004304,accounts@satpura2.in
+V-003,Aravali Stone Crushers Pvt Ltd,Aggregates,23ANOFX9098S1ZI,active,HDFC Bank,05431264269329,HDFC0007552,accounts@aravali3.in
+V-004,Konark RMC & Co,RMC,29ANFCF3329L1ZP,active,State Bank of India,10165075031,SBIN0008451,accounts@konark4.in
+V-005,Saraswati Cables Pvt Ltd,Electricals,29ATFCQ9866J1Z5,active,Axis Bank,918240797438,UTIB0002713,accounts@saraswati5.in
+V-006,Sai Krishna Pipes & Fittings Pvt Ltd,Pipes,33AYPFT9365A1Z1,blocked,Bank of Baroda,132579024955,BARB0863257,accounts@sai6.in
+V-007,Sabarmati Paints & Co,Paints,37ACFCS6261E1ZB,active,Axis Bank,52480874673667,UTIB0003242,accounts@sabarmati7.in
+V-008,Krishna Tiles & Co,Tiles,29ATRCQ8104O1Z2,active,Axis Bank,650962482441,UTIB0005122,accounts@krishna8.in
+V-009,Satpura Infra Equipments Pvt Ltd,Equipment Hire,29AOBCH1729B1ZQ,active,Kotak Mahindra Bank,50942566144669,KKBK0003129,accounts@satpura9.in
+V-010,Kanha Manpower Services Pvt Ltd,Labour,33AJQFM2472N1Z7,active,HDFC Bank,29102722118,HDFC0003337,accounts@kanha10.in
+V-011,Anand Cement Agencies Pvt Ltd,Cements,37ASVFQ9577A1Z2,active,ICICI Bank,420839692109,ICIC0008758,accounts@anand11.in
+V-012,Chamundi TMT Industries Pvt Ltd,Steel,36AZKCQ8617R1ZZ,active,ICICI Bank,25830942290116,ICIC0002397,accounts@chamundi12.in
+V-013,Godavari Sand Suppliers Pvt Ltd,Aggregates,36AXOFF2543Z1ZY,active,Canara Bank,86781830109,CNRB0001461,accounts@godavari13.in
+V-014,Kanha Concrete Products Pvt Ltd,RMC,23AZTFG6433B1Z2,active,ICICI Bank,27475100161171,ICIC0001002,accounts@kanha14.in
+V-015,Nilgiri Cables Industries,Electricals,23AVYFV4781Z1ZH,active,ICICI Bank,74298807384490,ICIC0004564,accounts@nilgiri15.in
+V-016,Vinayak Pipes & Fittings Pvt Ltd,Pipes,37AQSFS6052Z1Z6,active,Axis Bank,169706011362,UTIB0004670,accounts@vinayak16.in
+V-017,Shree Ganesh Cements Pvt Ltd,Cements,27AAJCS4471K1Z2,active,HDFC Bank,50200011223344,HDFC0000123,accounts@shreeganeshcements.in
+V-018,Nandi Ceramics Pvt Ltd,Tiles,24AWWFJ6691Z1ZS,active,Kotak Mahindra Bank,32501158141,KKBK0006920,accounts@nandi18.in
+V-019,Deccan Infra Equipments LLP,Equipment Hire,23ACBCB9562J1ZO,active,HDFC Bank,371763443051,HDFC0006722,accounts@deccan19.in
+V-020,Godavari Manpower Services Pvt Ltd,Labour,24APLFW1858Z1ZS,active,Kotak Mahindra Bank,04346804637877,KKBK0000565,accounts@godavari20.in
+V-021,Jai Bhavani Cement Works Pvt Ltd,Cements,33ABUFG4467R1ZH,active,HDFC Bank,29603020140811,HDFC0007244,accounts@jai21.in
+V-022,Mahanadi Ispat Traders,Steel,29AFEFC8927H1ZM,active,State Bank of India,17866503994,SBIN0007223,accounts@mahanadi22.in
+V-023,Yamuna Aggregates LLP,Aggregates,33AMJFR8462K1ZI,blocked,Axis Bank,552812172211,UTIB0003958,accounts@yamuna23.in
+V-024,Durga Readymix Industries,RMC,24AMOFV8335X1ZS,active,Canara Bank,364070009978,CNRB0002001,accounts@durga24.in
+V-025,Sri Venkateswara Cables Industries,Electricals,33ANGFV7277X1ZY,active,Canara Bank,03510111937592,CNRB0004885,accounts@sri25.in
+V-026,Jyoti Plast Pvt Ltd,Pipes,36ATCFV5069S1ZJ,active,HDFC Bank,97891061328370,HDFC0003494,accounts@jyoti26.in
+V-027,Ashapura Colour House Pvt Ltd,Paints,29ARZCB9675L1ZL,active,Kotak Mahindra Bank,86265374950,KKBK0008730,accounts@ashapura27.in
+V-028,Tadoba Ceramics LLP,Tiles,27AIOFI1361P1Z7,active,Axis Bank,71869157306676,UTIB0006831,accounts@tadoba28.in
+V-029,Bhagyalaxmi Equipment Hire Pvt Ltd,Equipment Hire,23AHJCZ5305C1ZV,active,State Bank of India,756119406579,SBIN0009832,accounts@bhagyalaxmi29.in
+V-030,Anand Manpower Services Pvt Ltd,Labour,24AEZCN9206Z1ZZ,active,Bank of Baroda,07345524328518,BARB0863523,accounts@anand30.in
+V-031,Malabar Cement Agencies Pvt Ltd,Cements,27AMWCO5546W1ZW,active,ICICI Bank,51024272072428,ICIC0003689,accounts@malabar31.in
+V-032,Deshmukh Ispat Pvt Ltd,Steel,33AMVFI4955D1ZV,active,Union Bank of India,10662947766146,UBIN0645642,accounts@deshmukh32.in
+V-033,Navkar Stone Crushers & Co,Aggregates,37AUOCZ5261X1ZH,active,State Bank of India,85846726512721,SBIN0000971,accounts@navkar33.in
+V-034,Deccan Concrete Products Pvt Ltd,RMC,36AMXCZ4055Y1ZT,active,Bank of Baroda,52407500978,BARB0198935,accounts@deccan34.in
+V-035,Annapurna Electricals LLP,Electricals,33AKMFR4658X1ZL,active,Canara Bank,97907872818023,CNRB0006618,accounts@annapurna35.in
+V-036,Venkata Plast Enterprises,Pipes,23AVEFL1381E1ZW,active,ICICI Bank,60447850726320,ICIC0006946,accounts@venkata36.in
+V-037,Deccan Paints Pvt Ltd,Paints,27AHRFJ9572N1ZC,active,State Bank of India,015645907820,SBIN0006991,accounts@deccan37.in
+V-038,Satpura Ceramics Pvt Ltd,Tiles,23AHLCM7803A1ZR,blocked,Canara Bank,333100638833,CNRB0001195,accounts@satpura38.in
+V-039,Bandra Equipment Hire Pvt Ltd,Equipment Hire,27AQBFL9877A1ZM,active,Axis Bank,000455190062,UTIB0006357,accounts@bandra39.in
+V-040,Hanuman Construction Services Pvt Ltd,Labour,27AZKFE7676A1ZL,active,HDFC Bank,31641604097,HDFC0008118,accounts@hanuman40.in
+V-041,Shri Ganesh Cement Works,Cements,27ABHFS9902P1Z6,active,Bank of Baroda,33870200001187,BARB0KOTHRU,sgcw.accounts@gmail.com
+V-042,Pench Ispat LLP,Steel,24AKTFI6792S1ZQ,active,State Bank of India,98644339397,SBIN0003295,accounts@pench42.in
+V-043,Mahalaxmi Sand Suppliers Pvt Ltd,Aggregates,33AOWCW9614X1ZE,active,Kotak Mahindra Bank,970895276908,KKBK0003441,accounts@mahalaxmi43.in
+V-044,Sabarmati RMC Traders,RMC,24ATTCN9439O1Z2,active,Axis Bank,52878017092450,UTIB0005312,accounts@sabarmati44.in
+V-045,Gajanan Electric Stores LLP,Electricals,37AJMFC1619E1Z6,active,Axis Bank,289509984499,UTIB0003074,accounts@gajanan45.in
+V-046,Nilgiri Polymers Pvt Ltd,Pipes,24AICCY3054N1ZF,active,State Bank of India,66030149682,SBIN0009277,accounts@nilgiri46.in
+V-047,Yamuna Colour House & Co,Paints,27AJJFL5534J1ZN,active,Bank of Baroda,399804494885,BARB0153700,accounts@yamuna47.in
+V-048,Kanha Ceramics Pvt Ltd,Tiles,24AQNCQ7433K1ZH,active,Axis Bank,351441213865,UTIB0005487,accounts@kanha48.in
+V-049,Annapurna Earthmovers Pvt Ltd,Equipment Hire,24AJIFX5398O1Z7,active,HDFC Bank,83667319924,HDFC0005840,accounts@annapurna49.in
+V-050,Ambica Labour Contractors Pvt Ltd,Labour,27AWFFN7865B1ZI,active,Axis Bank,13722818199866,UTIB0004805,accounts@ambica50.in
+V-051,Venkata Cements & Co,Cements,29AVUFV4774O1Z7,active,Kotak Mahindra Bank,23388424543,KKBK0004001,accounts@venkata51.in
+V-052,Mahalaxmi TMT Industries Pvt Ltd,Steel,37AECCD1384Q1ZX,blocked,Union Bank of India,234282528244,UBIN0367887,accounts@mahalaxmi52.in
+V-053,Venkata Stone Crushers Pvt Ltd,Aggregates,33AQVCE9604B1Z3,active,Canara Bank,77567522227818,CNRB0001450,accounts@venkata53.in
+V-054,Swastik Concrete Products Pvt Ltd,RMC,33AHDFA9518R1ZI,active,Kotak Mahindra Bank,87843361599,KKBK0007124,accounts@swastik54.in
+V-055,Rajlaxmi Electric Stores Pvt Ltd,Electricals,23APHCS1363R1Z5,active,Kotak Mahindra Bank,008851913412,KKBK0008817,accounts@rajlaxmi55.in
+V-056,Vindhya Pipes & Fittings Pvt Ltd,Pipes,23AOVCV5866K1Z1,active,Bank of Baroda,39527397933572,BARB0857481,accounts@vindhya56.in
+V-057,Navkar Paints Traders,Paints,36AVHCA9867T1ZT,active,Canara Bank,261120049815,CNRB0008084,accounts@navkar57.in
+V-058,Tadoba Tiles Pvt Ltd,Tiles,23AUCCE4108F1ZB,active,HDFC Bank,77628032904148,HDFC0002952,accounts@tadoba58.in
+V-059,Mahanadi Earthmovers LLP,Equipment Hire,23AVGFR8855K1ZH,active,Canara Bank,396789019033,CNRB0003348,accounts@mahanadi59.in
+V-060,Bandra Labour Contractors LLP,Labour,27AFCCK8056A1Z4,active,Union Bank of India,181103994629,UBIN0643497,accounts@bandra60.in

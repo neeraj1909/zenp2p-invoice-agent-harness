@@ -1,0 +1,9 @@
+DECCAN CONCRETE PRODUCTS PVT. LTD.  GSTIN 36AMXCZ4055Y1ZT
+Tax Invoice No: DCP/2026/407        Date: 22/11/2026
+Bill to: Kothari Infra Projects    Site: Nashik Ring Road
+Ship to: Nashik Ring Road
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Ready Mix Concrete M25      3824       45 CUM       5,065.00    2,27,925.00
+    IGST 18%   41,026.50
+    TOTAL  Rs. 2,68,951.50
+Bank: Bank of Baroda  A/c 52407500978  IFSC BARB0198935

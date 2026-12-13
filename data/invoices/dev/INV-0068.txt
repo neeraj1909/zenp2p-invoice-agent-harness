@@ -1,0 +1,9 @@
+M/S DESHMUKH ISPAT PVT LTD          GSTIN 33AMVFI4955D1ZV
+Tax Invoice No: INV-552             Date: 13-Oct-2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-30439
+Ship to: Pune Metro Depot
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   TMT Bar Fe500D 16mm         7214       12 MT        52670.00      632040.00
+    IGST 18%   113767.20
+    TOTAL  Rs. 745807.20
+Bank: Union Bank of India  A/c 10662947766146  IFSC UBIN0645642

@@ -1,0 +1,19 @@
+From: billing@newvendor.co.in
+Subject: Invoice QB/948 against PO PO-DB-10458
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Vijayawada Bridge (Deccan Buildcon).
+
+Invoice No: QB/948
+Invoice Date: 05/12/2026
+PO Ref: PO-DB-10458
+Our GSTIN: 36ALTFC3069A1Z3
+Items:
+- OPC 53 Grade Cement, HSN 2523: 100 Bag @ Rs 370.00 = Rs 37000.00
+  IGST 18%   6660.00
+Total payable: Rs 43660.00
+Remit to: Union Bank of India  A/c 894262931784  IFSC UBIN0738907
+
+Regards,
+Accounts Team
+Unity Building Materials LLP

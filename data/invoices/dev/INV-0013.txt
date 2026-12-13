@@ -1,0 +1,10 @@
+KONARK RMC & CO                     GSTIN 29ANFCF3329L1ZP
+Tax Invoice No: INV-685             Date: 07-Oct-2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-10670
+Ship to: Vijayawada Bridge
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Ready Mix Concrete M30      3824       20 CUM        5915.00      118300.00
+    IGST 18%   21294.00
+    TOTAL  Rs. 139594.00
+
+Note: E&OE.

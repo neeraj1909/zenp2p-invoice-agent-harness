@@ -1,0 +1,8 @@
+ANAND CEMENT AGENCIES PVT LTD       GSTIN 37ASVFQ9577A1Z2
+Tax Invoice No: ACA/00291/26-27     Date: 24-Sep-2026
+Bill to: Narmada Constructions     Site: Indore Flyover
+Ship to: Indore Flyover
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   PPC Cement                  2523      135 Bag         375.00      50,625.00
+    IGST 18%   9,112.50
+    TOTAL  Rs. 59,737.50

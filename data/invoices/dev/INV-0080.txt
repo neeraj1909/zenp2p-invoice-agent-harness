@@ -1,0 +1,11 @@
+VINDHYA PIPES & FITTINGS PVT. LTD.  GSTIN 23AOVCV5866K1Z1
+Tax Invoice No: VPF/2026/608        Date: 2026-12-05
+Bill to: Deccan Buildcon           Your PO: PO-DB-10351
+Ship to: Warangal Hospital
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   CPVC Pipe 25mm              3917       54 Nos         404.25      21,829.50
+    IGST 18%   3,929.31
+    TOTAL  Rs. 25,758.81
+Bank: Bank of Baroda  A/c 39527397933572  IFSC BARB0857481
+
+Note: Goods once sold will not be taken back.

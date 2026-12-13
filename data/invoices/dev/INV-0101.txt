@@ -1,0 +1,9 @@
+GODAVARI MANPOWER SERVICES PVT LTD  GSTIN 24APLFW1858Z1ZS
+Tax Invoice No: GMS/00540/26-27     Date: 05/12/2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10641
+Ship to: Indore Flyover
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Masonry Labour              998519    115 Man-day     855.00      98,325.00
+    IGST 18%   17,698.50
+    TOTAL  Rs. 1,16,023.50
+Bank: Kotak Mahindra Bank  A/c 04346804637877  IFSC KKBK0000565

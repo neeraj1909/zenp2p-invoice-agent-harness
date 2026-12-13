@@ -1,0 +1,7 @@
+  M/S NILGIRI POLYMERS PVT LTD   GSTIN:24AICCY3054N1ZF
+  TAX lnvoice   No.NP-128    Dt.07-Sep-2026
+  Buyer : DECCAN BUILDCON  P.O.No : PO-DB-10554
+  Descrlption   HSN/SAC   Qty   Rate   Amount
+  PVC Pipe 110mm 6kg  3917  6NOS  1165.80  6994.80
+  IGST 18% 1,259.06
+  T0tal Rs 8253.86

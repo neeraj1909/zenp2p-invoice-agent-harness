@@ -1,0 +1,11 @@
+M/S JAI BHAVANI CEMENT WORKS PVT LTDGSTIN 33ABUFG4467R1ZH
+Tax Invoice No: JBCW/26-27/0171     Date: 2026-11-06
+Bill to: Deccan Buildcon           Your PO: PO-DB-30347
+Ship to: Warangal Hospital
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   PPC Cement                  2523       60 Bag         355.00      21,300.00
+    IGST 18%   3,834.00
+    TOTAL  Rs. 25,134.00
+Bank: HDFC Bank  A/c 29603020140811  IFSC HDFC0007244
+
+Note: Delivery challan attached separately.

@@ -1,0 +1,11 @@
+ANAND MANPOWER SERVICES PRIVATE LIMITEDGSTIN 24AEZCN9206Z1ZZ
+Tax Invoice No: AMS/26-27/0459      Date: 14-Oct-2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10605
+Ship to: Vadodara Campus
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Masonry Labour              998519     30 Man-day     745.00       22350.00
+    CGST 9%   2011.50   SGST 9%   2011.50
+    TOTAL  Rs. 25373.00
+Bank: Bank of Baroda  A/c 07345524328518  IFSC BARB0863523
+
+Note: Payment within 30 days of invoice date.

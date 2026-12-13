@@ -1,0 +1,9 @@
+PENCH ISPAT LLP                     
+Tax Invoice No: PI/26-27/0506       Date: 03-Sep-2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-10404
+Ship to: Vijayawada Bridge
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   TMT Bar Fe500D 16mm         7214        9 MT       59,190.00    5,32,710.00
+    IGST 18%   95,887.80
+    TOTAL  Rs. 6,28,597.80
+Bank: State Bank of India  A/c 98644339397  IFSC SBIN0003295

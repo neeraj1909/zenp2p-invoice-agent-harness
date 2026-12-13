@@ -1,0 +1,9 @@
+SHREE GANESH CEMENTS PVT LTD        GSTIN 27AAJCS4471K1Z2
+Tax Invoice No: SGC/26-27/0912      Date: 14/11/2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10422
+Ship to: Pune Metro Depot
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   OPC 53 Grade Cement         2523      400 Bag         385.00    1,54,000.00
+    CGST 9%   13,860.00   SGST 9%   13,860.00
+    TOTAL  Rs. 1,81,720.00
+Bank: HDFC Bank  A/c 50200011223344  IFSC HDFC0000123

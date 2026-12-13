@@ -1,0 +1,19 @@
+From: accounts@deshmukh32.in
+Subject: Invoice INV-555 against PO PO-DB-10449
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Warangal Hospital (Deccan Buildcon).
+
+Invoice No: INV-555
+Invoice Date: 22/10/2026
+PO Ref: PO-DB-10449
+Our GSTIN: 33AMVFI4955D1ZV
+Items:
+- TMT Bar Fe500D 16mm, HSN 7214: 2 MT @ Rs 59,165.10 = Rs 1,18,330.20
+  IGST 18%   21,299.44
+Total payable: Rs 1,39,629.64
+Remit to: Union Bank of India  A/c 10662947766146  IFSC UBIN0645642
+
+Regards,
+Accounts Team
+M/s Deshmukh Ispat Pvt Ltd

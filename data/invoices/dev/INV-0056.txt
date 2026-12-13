@@ -1,0 +1,18 @@
+From: accounts@sabarmati44.in
+Subject: Invoice SRT-281 against PO PO-DB-10619
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Gachibowli Towers (Deccan Buildcon).
+
+Invoice No: SRT-281
+Invoice Date: 11-Oct-2026
+PO Ref: PO-DB-10619
+Our GSTIN: 24ATTCN9439O1Z2
+Items:
+- Ready Mix Concrete M25, HSN 3824: 90 CUM @ Rs 5,620.00 = Rs 5,05,800.00
+  IGST 18%   91,044.00
+Total payable: Rs 5,96,844.00
+
+Regards,
+Accounts Team
+Sabarmati RMC Traders

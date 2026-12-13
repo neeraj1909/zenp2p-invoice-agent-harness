@@ -1,0 +1,10 @@
+SWASTIK CONCRETE PRODUCTS PRIVATE LIMITEDGSTIN 33AHDFA9518R1ZI
+Tax Invoice No: INV-493             Date: 2026-10-21
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10627
+Ship to: Nashik Ring Road
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Ready Mix Concrete M30      3824        9 CUM       5,245.00      47,205.00
+2   Ready Mix Concrete M25      3824       25 CUM       5,710.00    1,42,750.00
+    IGST 18%   34,191.90
+    TOTAL  Rs. 2,24,146.90
+Bank: Kotak Mahindra Bank  A/c 87843361599  IFSC KKBK0007124

@@ -1,0 +1,8 @@
+RAJLAXMI ELECTRIC STORES PVT. LTD.  GSTIN 23APHCS1363R1Z5
+Tax Invoice No: RES/00362/26-27     Date: 30/10/2026
+Bill to: Deccan Buildcon           Site: Warangal Hospital
+Ship to: Warangal Hospital
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   MCB 32A DP                  8536       30 Nos         575.00      17,250.00
+    IGST 18%   3,105.00
+    TOTAL  Rs. 20,355.00

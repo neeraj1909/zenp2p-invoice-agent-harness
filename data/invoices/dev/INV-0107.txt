@@ -1,0 +1,9 @@
+UNITY BUILDING MATERIALS LLP        GSTIN 23AVOFO9440J1ZL
+Tax Invoice No: QB/161              Date: 2026-10-26
+Bill to: Deccan Buildcon           Your PO: PO-DB-10241
+Ship to: Gachibowli Towers
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Masonry Labour              998519     40 Man-day     695.00       27800.00
+    IGST 18%   5004.00
+    TOTAL  Rs. 32804.00
+Bank: Canara Bank  A/c 95097866612530  IFSC CNRB0007909

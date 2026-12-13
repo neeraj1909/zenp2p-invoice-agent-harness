@@ -1,0 +1,11 @@
+SHREE GANESH CEMENTS PRIVATE LIMITEDGSTIN 27AAJCS4471K1Z2
+Tax Invoice No: SGC/2026/588        Date: 31/10/2026
+Bill to: Kothari Infra Projects    Your PO: PO-KI-37963
+Ship to: Belagavi Housing
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   PPC Cement                  2523      216 Bag         345.00      74,520.00
+    IGST 18%   13,413.60
+    TOTAL  Rs. 87,933.60
+Bank: HDFC Bank  A/c 50200011223344  IFSC HDFC0000123
+
+Note: Subject to Pune jurisdiction.

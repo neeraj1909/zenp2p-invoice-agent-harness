@@ -1,0 +1,19 @@
+From: accounts@swastik54.in
+Subject: Invoice SCP/26-27/0497 against PO PO-DB-10199
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Gachibowli Towers (Deccan Buildcon).
+
+Invoice No: SCP/26-27/0497
+Invoice Date: 2026-09-06
+PO Ref: PO-DB-10199
+Our GSTIN: 33AHDFA9518R1ZI
+Items:
+- Ready Mix Concrete M25, HSN 3824: 15 CUM @ Rs 5,540.00 = Rs 83,100.00
+  IGST 18%   14,958.00
+Total payable: Rs 98,058.00
+Remit to: Kotak Mahindra Bank  A/c 87843361599  IFSC KKBK0007124
+
+Regards,
+Accounts Team
+Swastik Concrete Products Pvt Ltd

@@ -1,0 +1,8 @@
+RAJLAXMI ELECTRIC STORES PVT LTD    GSTIN 23APHCS1363R1Z5
+Tax Invoice No: RES/26-27/0369      Date: 2026-09-24
+Bill to: Narmada Constructions     Your PO: PO-NC-10381
+Ship to: Vadodara Campus
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   FR Copper Cable 2.5 sqmm    8544       24 Coil      2,515.00      60,360.00
+    IGST 18%   10,864.80
+    TOTAL  Rs. 71,224.80

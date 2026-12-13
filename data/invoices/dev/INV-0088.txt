@@ -1,0 +1,20 @@
+From: accounts@annapurna49.in
+Subject: Invoice AE/2026/402 against PO PO-KI-10443
+
+Dear Sir/Madam,
+Please find below our invoice details for supplies to Nashik Ring Road (Kothari Infra Projects).
+
+Invoice No: AE/2026/402
+Invoice Date: 19-Sep-2026
+PO Ref: PO-KI-10443
+Our GSTIN: 24AJIFX5398O1Z7
+Items:
+- JCB 3DX Backhoe Hire, HSN 997313: 60 Hour @ Rs 1,415.00 = Rs 84,900.00
+- Transit Mixer Hire, HSN 997313: 40 Day @ Rs 7,505.00 = Rs 3,00,200.00
+  IGST 18%   69,318.00
+Total payable: Rs 4,54,418.00
+Remit to: HDFC Bank  A/c 83667319924  IFSC HDFC0005840
+
+Regards,
+Accounts Team
+ANNAPURNA EARTHMOVERS PVT LTD

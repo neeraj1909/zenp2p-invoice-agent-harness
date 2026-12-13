@@ -1,0 +1,9 @@
+DECCAN PAINTS PVT LTD               GSTIN 27AHRFJ9572N1ZC
+Tax Invoice No: DP/26-27/0381       Date: 08/09/2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10633
+Ship to: Vadodara Campus
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Exterior Emulsion 20L       3208       20 Bucket     5305.00      106100.00
+    IGST 28%   29708.00
+    TOTAL  Rs. 135808.00
+Bank: State Bank of India  A/c 015645907820  IFSC SBIN0006991

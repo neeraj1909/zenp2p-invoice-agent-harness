@@ -1,0 +1,8 @@
+MAHALAXMI TMT INDUSTRIES PRIVATE LIMITEDGSTIN 37AECCD1384Q1ZX
+Tax Invoice No: MTI/2026/387        Date: 2026-10-26
+Bill to: Kothari Infra Projects    Your PO: PO-KI-10299
+Ship to: Pune Metro Depot
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   Binding Wire 18G            7217      150 Kg           70.71      10,606.50
+    IGST 18%   1,909.17
+    TOTAL  Rs. 12,515.67

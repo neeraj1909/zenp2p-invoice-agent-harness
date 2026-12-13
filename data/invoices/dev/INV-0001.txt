@@ -1,0 +1,9 @@
+M/S DECCAN INFRA EQUIPMENTS LLP     
+Tax Invoice No: INV-442             Date: 29/10/2026
+Bill to: Deccan Buildcon           Your PO: PO-DB-10254
+Ship to: Warangal Hospital
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   JCB 3DX Backhoe Hire        997313     50 Hour      1,255.00      62,750.00
+    IGST 18%   11,295.00
+    TOTAL  Rs. 74,045.00
+Bank: HDFC Bank  A/c 371763443051  IFSC HDFC0006722

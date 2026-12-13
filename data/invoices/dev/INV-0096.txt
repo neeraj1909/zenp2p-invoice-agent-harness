@@ -1,0 +1,8 @@
+SHREE GANESH CEMENTS PRIVATE LIMITED
+Tax Invoice No: SGC/026/027/564     Date: 14-Oct-2026
+Bill to: Narmada Constructions     Your PO: PO-NC-10534
+Ship to: Indore Flyover
+Sl  Description                 HSN      Qty  Unit      Rate         Amount
+1   PPC Cement                  2523      200 Bag         365.00      73,000.00
+    IGST 18%   13,140.00
+    TOTAL  Rs. 86,140.00

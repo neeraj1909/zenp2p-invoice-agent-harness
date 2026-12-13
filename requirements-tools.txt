@@ -1,0 +1,6 @@
+# For the mock ERP, eval/score.py and the public tests. Add your own dependencies separately.
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+jsonschema>=4
+pytest>=8
