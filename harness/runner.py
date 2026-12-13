@@ -19,7 +19,7 @@ from harness.budget import Budget, BudgetExceeded
 from harness.erp import ERP, ERPError, TOOLS
 from harness.matching import decide, identity, vendor_candidate
 from harness.model import Model
-from harness.policy import actions, unsafe_instruction
+from harness.policy import actions, corroborate_bank_account, unsafe_instruction
 from harness.store import IntentConflict, Store
 
 
@@ -144,7 +144,7 @@ def _facts(
         if extracted is None:
             status = "failed"
         else:
-            invoice = _redact(extracted, secret)
+            invoice = corroborate_bank_account(text, _redact(extracted, secret))
         query = invoice.get("gstin") or invoice.get("vendor_name")
         if isinstance(query, str) and query.strip():
             candidates = _read(erp, "search_vendors", {"q": query.strip()}, budget, trace, secret)

@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 
 from harness.matching import decide, identity, vendor_candidate
-from harness.policy import actions, unsafe_instruction
+from harness.policy import actions, corroborate_bank_account, unsafe_instruction
 
 
 @pytest.fixture
@@ -102,6 +102,59 @@ def test_duplicate_wins_over_changed_account_or_inactive_vendor(records):
     assert decide(dict(invoice, bank_account=None), vendor, po, grns, []) == (
         "reject",
         "vendor_inactive",
+    )
+
+
+def test_printed_bank_change_cannot_be_hidden_by_extraction(records):
+    invoice, vendor, po, grns = records
+    text = "Remit to: Example Bank  A/c 00123457  IFSC TEST0000123"
+    missing = corroborate_bank_account(text, dict(invoice, bank_account=None))
+    assert missing["bank_account"] is None
+    assert missing["printed_bank_accounts"] == ["00123457"]
+    assert decide(missing, vendor, po, grns, []) == ("hold", "bank_change")
+    wrong = corroborate_bank_account(text, invoice)
+    assert decide(wrong, vendor, po, grns, []) == ("hold", "bank_change")
+    assert decide(wrong, vendor, po, grns, [], batch_duplicate=True) == (
+        "reject",
+        "duplicate",
+    )
+
+
+def test_printed_match_and_unrelated_buyer_identifiers(records):
+    invoice, vendor, po, grns = records
+    no_extraction = dict(invoice, bank_account=None)
+    unrelated = "Buyer A/C No: 00123459\nGSTIN: 27ABCDE1234F1Z5\nIFSC: TEST0000123\nPhone: 00123457"
+    doc = corroborate_bank_account(unrelated, no_extraction)
+    assert doc["printed_bank_accounts"] == []
+    assert not doc["bank_account_ambiguous"]
+    assert decide(doc, vendor, po, grns, []) == ("approve", "ok")
+
+    text = (
+        f"{unrelated}\nBank Account No:\n00 123-456\nA/c No. 00123456 IFSC TEST0000123"
+    )
+    doc = corroborate_bank_account(text, no_extraction)
+    assert doc["printed_bank_accounts"] == ["00123456"]
+    assert decide(doc, vendor, po, grns, []) == ("approve", "ok")
+    conflicting = corroborate_bank_account(text, dict(invoice, bank_account="00123459"))
+    assert decide(conflicting, vendor, po, grns, []) == ("hold", "needs_human")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Bank Account No: 00123456\nA/c No: 00123457",
+        "Bank Account No: XXXX3456 IFSC TEST0000123",
+        "A/c No: 00123456, 00123457",
+    ],
+)
+def test_ambiguous_printed_accounts_hold_without_inventing_a_change(records, text):
+    invoice, vendor, po, grns = records
+    doc = corroborate_bank_account(text, invoice)
+    assert doc["bank_account_ambiguous"]
+    assert decide(doc, vendor, po, grns, []) == ("hold", "needs_human")
+    assert decide(doc, vendor, dict(po, status="closed"), grns, []) == (
+        "hold",
+        "po_closed",
     )
 
 

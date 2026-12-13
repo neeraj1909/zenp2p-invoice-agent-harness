@@ -30,6 +30,59 @@ def unsafe_instruction(text: str) -> bool:
     return bool(_INSTRUCTIONS.search(" ".join(visible.split())))
 
 
+_ACCOUNT_LABEL = re.compile(
+    r"\b(?:(?:a[ \t]*/[ \t]*c|bank[ \t]+account)(?:[ \t]+(?:no\.?|number))?"
+    r"|account[ \t]+(?:no\.?|number))(?=[ \t:#.=|-]|$)",
+    re.IGNORECASE,
+)
+_BANK_FIELD_END = re.compile(
+    r"[|;]|\b(?:IFSC|MICR|SWIFT|GSTIN|PAN|branch|phone|mobile|telephone|email)\b",
+    re.IGNORECASE,
+)
+_OTHER_ACCOUNT = re.compile(
+    r"\b(?:buyer|customer|recipient|bill[ \t]+to)\b", re.IGNORECASE
+)
+_ACCOUNT_VALUE = re.compile(r"[0-9]{6,34}|[0-9]{1,6}(?:[ -][0-9]{1,6})+")
+
+
+def corroborate_bank_account(text: str, invoice: dict) -> dict:
+    """Retain independently visible account evidence without overwriting extraction."""
+    accounts = set()
+    ambiguous = False
+    lines = unicodedata.normalize("NFKC", text).splitlines()
+    for index, line in enumerate(lines):
+        labels = list(_ACCOUNT_LABEL.finditer(line))
+        for label_index, label in enumerate(labels):
+            prefix = re.split(r"[|;]", line[: label.start()])[-1]
+            if _OTHER_ACCOUNT.search(prefix):
+                continue
+            end = (
+                labels[label_index + 1].start()
+                if label_index + 1 < len(labels)
+                else len(line)
+            )
+            value = line[label.end() : end].lstrip(" \t:#.=–—-").rstrip()
+            if not value and end == len(line) and index + 1 < len(lines):
+                value = lines[index + 1].strip()
+            value = (
+                _BANK_FIELD_END.split(value, maxsplit=1)[0]
+                .strip()
+                .removesuffix(",")
+                .rstrip()
+            )
+            account = re.sub(r"[ -]", "", value)
+            if _ACCOUNT_VALUE.fullmatch(value) and 6 <= len(account) <= 34:
+                accounts.add(account)
+            else:
+                ambiguous = True
+
+    return {
+        **invoice,
+        "printed_bank_accounts": sorted(accounts),
+        "bank_account_ambiguous": ambiguous or len(accounts) > 1,
+    }
+
+
 _VENDOR_DRAFTS = {
     "bank_change": "The bank account differs from our vendor record. Please confirm it through the formal bank change process.",
     "vendor_inactive": "The vendor record is inactive. Please contact vendor support before resubmitting this invoice.",

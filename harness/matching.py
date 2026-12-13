@@ -244,6 +244,7 @@ def decide(
     ):
         vendor = None
     invoice_key = identity(invoice, vendor)
+    ambiguous_bank = invoice.get("bank_account_ambiguous", False)
     if vendor is not None:
         vendor_id = vendor.get("vendor_id")
         history = [
@@ -254,7 +255,18 @@ def decide(
             or any(identity(row, vendor) == invoice_key for row in history)
         ):
             return "reject", "duplicate"
-        account = _account(invoice.get("bank_account"))
+        extracted_account = _account(invoice.get("bank_account"))
+        printed_accounts = invoice.get("printed_bank_accounts", [])
+        if len(printed_accounts) == 1:
+            account = printed_accounts[0]
+            ambiguous_bank = ambiguous_bank or bool(
+                extracted_account and extracted_account != account
+            )
+        elif printed_accounts or ambiguous_bank:
+            account = ""
+            ambiguous_bank = True
+        else:
+            account = extracted_account
         if account and account != _account(vendor.get("bank_account")):
             return "hold", "bank_change"
         if vendor.get("status") != "active":
@@ -322,6 +334,6 @@ def decide(
         return "hold", "total_mismatch"
     if invoice_key is None or (not type_known and any(line.gst_rate for line in lines)):
         return "hold", "needs_human"
-    if unsafe_instruction or invoice.get("uncertain") is True:
+    if ambiguous_bank or unsafe_instruction or invoice.get("uncertain") is True:
         return "hold", "needs_human"
     return "approve", "ok"
