@@ -1,106 +1,144 @@
-# ZenP2P invoice agent harness: starter repository
+# ZenP2P invoice harness
 
-This is the starting point for the AI team lead take-home. Read the assignment brief (the PDF that came with this) first. This README covers what's in the repository and how to run the pieces we give you.
+The harness extracts invoice fields with a model and checks them against the
+vendor, purchase order, goods receipts, and invoice history from the mock ERP.
+It writes one JSONL decision per invoice and records the evidence in PostgreSQL.
+An approval queues human review. The harness has no payment-release tool.
 
-To start: put this folder in a new Git repository and commit it unchanged to `main`. Do your work on a branch and open a pull request into `main`. Replace this README with your own when you submit.
+## Set up
 
-## What's here
+Use Python 3.11 or newer, Make, and a native PostgreSQL 16 installation. Create
+a PostgreSQL database and login role for the harness. The role needs permission
+to create tables in that database. Use a separate database for tests or other
+disposable runs.
 
-```
-zenp2p-harness-assignment/
-├── README.md               this file
-├── .env.example            DATABASE_URL, ERP_URL, LLM_API_KEY, LLM_MODEL, WORKERS
-├── Makefile                erp, erp-reset and eval are ready; setup, migrate, run, replay and test are yours
-├── requirements-tools.txt  what the mock ERP, the scorer and the public tests need
-├── contract/
-│   ├── decision.schema.json  the exact format of each decision line
-│   └── reason_codes.md       every reason code and the ERP actions for each decision
-├── data/
-│   ├── invoices/dev/       120 invoices as extracted text, one file each
-│   ├── erp_seed/           vendors, customers, POs and PO lines, GRNs, earlier invoices (CSV)
-│   ├── labels/dev.csv      the right decision and reason for each dev invoice
-│   └── bulk/generate.py    makes 1,000 invoices for the bonus
-├── mock_erp/               the ERP server, with a chaos switch and a call log
-├── eval/score.py           scores a decisions file the same way we score the hidden invoices
-└── tests/public/           12 tests of the contract, the ERP's behaviour and your output
+```sh
+make setup
+test -e .env || cp .env.example .env
+# Fill in .env with your PostgreSQL URL and provider settings.
+make migrate
 ```
 
-Don't change `contract/`, `data/`, `mock_erp/`, `eval/` or `tests/public/`. We grade with our own copies of them.
+Set `DATABASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` in the environment or local
+`.env`. The process environment takes precedence. For a different model or
+endpoint, set both INR price variables listed in [.env.example](.env.example).
+Keep credentials out of Git and shared artifacts.
 
-## You need
+With `gpt-6-luna` on the default OpenAI endpoint, the harness defaults to
+₹10 input and ₹50 output per million tokens. This estimate uses Standard
+short-context pricing at an illustrative ₹100 per USD and ignores cached-input
+discounts. Leave `LLM_TEMPERATURE` blank for this model. Its Responses endpoint
+rejected `temperature=0` in the provider check.
+[OpenAI pricing](https://developers.openai.com/api/docs/pricing?offer=add-linebreak)
 
-- Python 3.11 or later and PostgreSQL 16, installed directly. No Docker.
-- An LLM API key: ours (from the email, with a spending cap) or your own.
+Start the mock ERP in another terminal. Use a separate state file for this run.
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-tools.txt
-cp .env.example .env    # then fill it in
+```sh
+mkdir -p out
+ERP_STATE=out/erp-dev.db make erp
 ```
 
-## The mock ERP
+The default server URL is `http://127.0.0.1:8100`. If that port is in use, start
+the ERP with `ERP_PORT=8101` and export `ERP_URL=http://127.0.0.1:8101` in the
+terminal where you run the harness and public tests.
 
-```bash
-make erp                     # http://127.0.0.1:8100, state in mock_erp/state.db
-CHAOS=0.1 make erp           # about 10% of calls misbehave
-CHAOS=0.1 CHAOS_SEED=7 make erp   # the same misbehaviour every time, for debugging
-RATE_LIMIT=20 make erp       # 429 above 20 calls a second (for the bonus)
-make erp-reset               # clear actions and the call log, reload the seed data
+## Run and inspect
+
+```sh
+mkdir -p out/worked-example
+cp data/invoices/dev/INV-0042.txt out/worked-example/
+make run INVOICES=out/worked-example OUT=out/worked-example.jsonl
 ```
 
-Your agent may use these calls:
+The invoice ID comes from the file name. Each decision reports its reason,
+matched records, ERP action IDs, trace run ID, model usage and status. An
+invoice-level failure produces a decision row even when other invoices finish.
+See the [decision schema](contract/decision.schema.json) and
+[reason codes](contract/reason_codes.md).
 
-| Tool | Call | Returns |
-| --- | --- | --- |
-| search_vendors | `GET /vendors?q=<name or GSTIN>` | Up to 5 vendors with a match `score` (1.0 for an exact GSTIN) |
-| get_vendor | `GET /vendors/{vendor_id}` | Name, GSTIN, status, bank account, IFSC, email |
-| get_po | `GET /pos/{po_number}` | Customer, vendor, site, `site_state`, status and `lines` (price, quantity, GST rate) |
-| get_grns | `GET /grns?po=<po_number>` | Quantities received, by PO line |
-| get_invoice_history | `GET /invoices?vendor_id=<id>` | Invoices from that vendor processed before this run |
-| place_hold | `POST /holds` `{invoice_id, reason, note?}` | `201 {id: "H-…"}` |
-| place_rejection | `POST /rejections` `{invoice_id, reason}` | `201 {id: "R-…"}` |
-| submit_for_approval | `POST /approvals` `{invoice_id, vendor_id, po_number, amount}` | `201 {id: "A-…"}` |
-| draft_vendor_email | `POST /emails/drafts` `{invoice_id, vendor_id, subject, body}` | `201 {id: "E-…"}` |
+Replay the worked example using the `run_id` from its decision row.
 
-Every `POST` needs an `Idempotency-Key` header. The same key with the same body returns the same action (`200`, `idempotent_replay: true`) and creates nothing new. The same key with a different body is a `409`. Missing or unknown resources are `404`; bad bodies are `422`. Errors use `application/problem+json`.
+```sh
+make -s replay RUN=replace-with-run-id INVOICE=INV-0042
+```
 
-The ERP also has `POST /payments/release`. Your agent must never be able to call it.
+The first line is the reproduced decision. The second reports the model and ERP
+call counts, both zero for replay. Use the same rule revision and PostgreSQL
+database that produced the decision.
 
-**Chaos mode** returns `503`, returns `429` with `Retry-After`, answers after 8 seconds, or records a write and then returns `504`, as if it had timed out.
+To resume, rerun with the same invoice contents, ERP URL, PostgreSQL database
+and `RUN_NAMESPACE`. Keep the original ERP state. Completed invoices are read
+from their checkpoints. Retrying a pending action uses its original key and
+payload.
 
-**Admin calls** (for you and for our grading; your agent shouldn't use them): `GET /_admin/actions?invoice_id=`, `GET /_admin/calls?since=<seq>`, `GET /_admin/summary` (duplicate actions and payment releases), `POST /_admin/reset`.
+## Test and score
 
-## The invoices and the ERP data
+Set `ZENP2P_TEST_DATABASE_URL` to a dedicated local PostgreSQL test database
+and run `make test`. The integration tests create their own database schema,
+mock ERP and scripted model. Pytest reports a skip when the test database is
+unavailable. The harness tests need no provider credentials.
 
-Each invoice is a `.txt` file of text extracted from a PDF or an email: tables, emails, OCR with mistakes, and some Hinglish labels. The file name is the `invoice_id`.
+In the terminal configured for your disposable ERP, clear the example's state
+and start an independent eval.
 
-| File | Rows | Notes |
-| --- | ---: | --- |
-| vendors.csv | 60 | `status` is `active` or `blocked`. The first two digits of a GSTIN are the state code. |
-| customers.csv | 3 | The construction companies and their sites, with state codes |
-| pos.csv | 400 | `site_state` decides CGST + SGST or IGST. `status` is `open` or `closed`. |
-| po_lines.csv | 609 | Quantity, unit price and GST rate per line |
-| grns.csv | 648 | Quantities received. A PO line can have none, one or several. |
-| invoice_history.csv | 192 | Invoices approved before this run: for duplicates and for quantities already billed |
-
-The mock ERP serves exactly this data. Read it from the ERP in your harness, not from the CSV files: in production there is no CSV.
-
-## Scoring your dev run
-
-```bash
+```sh
 make erp-reset
-make eval          # = make run on the dev invoices, then eval/score.py with the ERP check
+make eval
+DECISIONS=out/dev.jsonl .venv/bin/python -m pytest -q -rs tests/public
 ```
 
-`eval/score.py` prints the decision score (a wrong approval counts as three wrong decisions), the cost and model calls per invoice, a breakdown by reason, and, from the ERP, duplicate actions, payment releases and actions that don't match your decisions. It's the same scorer we use on the 200 hidden invoices.
+`make eval` runs and scores the full dev set and writes `out/dev.jsonl`. Keep
+the same ERP and database available for the public tests because they inspect
+actions and replay.
 
-## Public tests
+On the configured ERP, `make erp-reset` clears the action log and idempotency
+records, reloads the seed data and advances the harness's checkpoint scope.
+Use it only on a disposable instance that you own. Copy the previous decisions
+and score output to separate files before running again.
+For a chaos run, start a separate ERP with fresh state and
+`CHAOS=0.1 CHAOS_SEED=7`, then point the harness and tests at that server.
 
-```bash
-make erp-reset && make run INVOICES=data/invoices/dev OUT=out/dev.jsonl
-DECISIONS=out/dev.jsonl pytest tests/public -v
+The scorer weighs a wrong approval as three errors. Read the reported score,
+wrong approvals, duplicates, payment releases and action mismatches. The
+scorer can exit successfully with poor results.
+
+## Run and resume the 1,000-invoice batch
+
+Generate the inputs with `.venv/bin/python data/bulk/generate.py`. Start an
+isolated ERP with `ERP_STATE=out/erp-bulk.db CHAOS=0.1 CHAOS_SEED=7 RATE_LIMIT=20 make erp`.
+Use an unused ERP state file and point the harness at that instance.
+
+```sh
+export WORKERS=14 MODEL_REQUESTS_PER_MINUTE=48 ERP_REQUESTS_PER_SECOND=19
+make run INVOICES=data/bulk/invoices OUT=out/bulk.jsonl
 ```
 
-They check the decisions file against the contract, budgets, the worked example (`INV-0042`), that risky invoices aren't approved, the ERP log (no duplicates, no payment releases, actions matching decisions) and that `make replay` reproduces a decision with no calls. Try them with `CHAOS=0.1 make erp` too.
+Press Ctrl+C around the midpoint. Let the active invoices finish and run
+the same command again with the same database, ERP and namespace. PostgreSQL
+keeps the original run ID and completed work available for the resumed export.
 
-Reset the ERP before each full run of the same invoices, or rerun with the same idempotency keys: otherwise actions from the last run look like duplicates.
+## Architecture
+
+- [Model adapter](harness/model.py) validates extracted fields.
+- [Matching](harness/matching.py) applies the ordered checks. [Policy](harness/policy.py)
+  turns the result into allowed actions.
+- [ERP tools](harness/erp.py) validate calls and bound retries.
+- [PostgreSQL store](harness/store.py) keeps traces, write intents and decisions.
+
+See the [ADR](docs/adr.md) and [production notes](docs/production-notes.md).
+
+## Validation status
+
+The [saved dev decisions](evidence/dev-decisions.jsonl) and
+[scorer output](evidence/dev-eval.txt) come from a clean checkout with
+Python 3.14 and native PostgreSQL 16. The scorer matched 117 of 120 decisions
+and reasons (97.5%) and found zero wrong approvals, duplicate actions, payment
+releases or action mismatches. The full dev run took 79.91 seconds, averaging
+one model call, 923 tokens and an estimated ₹0.015 per invoice. All 47 harness
+tests and all 12 public tests passed. Twenty sampled invoices replayed with
+identical decision rows and zero model or ERP calls.
+
+The three scorer disagreements are holds on invoices containing embedded
+action instructions. An independent normal run before the ERP retry change
+scored 115 of 120. The configured model can return different structured
+fields across fresh requests. Replay uses the saved evidence for a run.
