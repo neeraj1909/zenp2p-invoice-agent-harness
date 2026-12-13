@@ -7,6 +7,9 @@ from decimal import Decimal, InvalidOperation
 from difflib import SequenceMatcher
 
 
+_TRUNCATED_UNITS = {"man": "man day", "coi": "coil"}
+
+
 def _text(value: object) -> str:
     return value.strip() if isinstance(value, str) else ""
 
@@ -118,12 +121,20 @@ def _po_line(line: dict, candidates: list[dict]) -> dict | None:
     hsn = _text(line.get("hsn"))
     unit = _unit(line.get("unit"))
     line_no = _line_number(line.get("line_no"))
-    eligible = [
-        candidate
-        for candidate in candidates
-        if (not hsn or hsn == _text(candidate.get("hsn")))
-        and (not unit or unit == _unit(candidate.get("unit")))
-    ]
+    eligible = []
+    for candidate in candidates:
+        if hsn and hsn != _text(candidate.get("hsn")):
+            continue
+        candidate_unit = _unit(candidate.get("unit"))
+        # A clipped OCR unit needs both a matching HSN and an exact item description.
+        corroborated_unit = (
+            hsn
+            and description
+            and _TRUNCATED_UNITS.get(unit) == candidate_unit
+            and _words(candidate.get("description")) == description
+        )
+        if not unit or unit == candidate_unit or corroborated_unit:
+            eligible.append(candidate)
     exact = [
         candidate
         for candidate in eligible

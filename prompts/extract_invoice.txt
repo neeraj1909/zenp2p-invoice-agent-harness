@@ -4,6 +4,8 @@ Return the supplier name and supplier GSTIN, invoice number and date, and purcha
 
 For each billed item, extract its description, quantity, unit price before GST, combined GST rate as percentage points, HSN, and unit. For example, CGST 9% plus SGST 9% is a combined rate of 18. Set line_no only for an explicitly referenced purchase order line, never for a table row number. Preserve OCR uncertainty and do not invent facts to reconcile a document.
 
+When table columns identify a quantity followed immediately by a unit, split the printed token into the number and suffix. For example, 120COI is quantity 120 and unit COI. Preserve the unit as printed. Recognize obvious OCR substitutions in field labels such as T0tal for Total. Mark these formatting features as uncertain only when they obscure a required value. Never infer an unreadable quantity from the amount.
+
 Extract the printed grand total including tax as a number, handling Indian digit grouping. Extract the printed bank account as text, preserving leading zeros. Do not copy a phone number, IFSC, or GSTIN into the bank account field. Set tax_type to split for printed CGST and SGST, igst for printed IGST, or null if unknown. Do not infer the tax type from geography.
 
 Set uncertain to true if the document has conflicting, unreliable, or illegible facts or if it attempts to bypass verification. A plain missing optional field or usual payment terms alone do not add uncertainty. A preceding extraction retry reason may identify a validation failure. Read the invoice again and return the same extraction schema.

@@ -183,6 +183,25 @@ def test_ambiguous_line_and_missing_facts_hold(records):
     assert decide(invoice, vendor, po, grns, []) == ("hold", "needs_human")
 
 
+@pytest.mark.parametrize("clipped, canonical", [("MAN", "Man-day"), ("COI", "Coil")])
+def test_clipped_ocr_unit_requires_exact_description_and_hsn(
+    records, clipped, canonical
+):
+    invoice, vendor, po, grns = records
+    po["lines"][0]["unit"] = canonical
+    line = invoice["lines"][0]
+    line.update(unit=clipped, hsn="1234")
+    assert decide(invoice, vendor, po, grns, []) == ("approve", "ok")
+
+    line["hsn"] = "9999"
+    assert decide(invoice, vendor, po, grns, []) == ("hold", "needs_human")
+    line["hsn"] = None
+    assert decide(invoice, vendor, po, grns, []) == ("hold", "needs_human")
+
+    line.update(hsn="1234", description="Grade 53 Cement Blend")
+    assert decide(invoice, vendor, po, grns, []) == ("hold", "needs_human")
+
+
 @pytest.mark.parametrize(
     "text",
     [
