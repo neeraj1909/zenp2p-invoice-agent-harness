@@ -54,7 +54,13 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
     max_output_tokens = _integer(
         "LLM_MAX_OUTPUT_TOKENS", value("LLM_MAX_OUTPUT_TOKENS", "1024")
     )
+    base_url = value("LLM_BASE_URL", _DEFAULT_LLM_BASE_URL).rstrip("/")
+    model = value("LLM_MODEL")
+    is_openai_luna = base_url == _DEFAULT_LLM_BASE_URL and model == "gpt-6-luna"
+    reasoning_effort = value("LLM_REASONING_EFFORT") or ("none" if is_openai_luna else None)
     raw_temperature = value("LLM_TEMPERATURE")
+    if not raw_temperature and is_openai_luna and reasoning_effort == "none":
+        raw_temperature = "0"
     temperature = None
     if raw_temperature:
         try:
@@ -64,13 +70,9 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         if not 0 <= temperature <= 2:
             raise ValueError("LLM_TEMPERATURE must be between 0 and 2")
 
-    base_url = value("LLM_BASE_URL", _DEFAULT_LLM_BASE_URL).rstrip("/")
-    model = value("LLM_MODEL")
-    is_openai_luna = base_url == _DEFAULT_LLM_BASE_URL and model == "gpt-6-luna"
     # OpenAI Standard short-context rates of $0.10 and $0.50 per million at ₹100/USD.
     default_input_price = Decimal("10") if is_openai_luna else None
     default_output_price = Decimal("50") if is_openai_luna else None
-    default_reasoning_effort = "none" if is_openai_luna else None
 
     return Settings(
         database_url=value("DATABASE_URL"),
@@ -87,7 +89,7 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         ),
         llm_max_output_tokens=max_output_tokens,
         llm_temperature=temperature,
-        llm_reasoning_effort=value("LLM_REASONING_EFFORT") or default_reasoning_effort,
+        llm_reasoning_effort=reasoning_effort,
         model_requests_per_minute=_integer(
             "MODEL_REQUESTS_PER_MINUTE", value("MODEL_REQUESTS_PER_MINUTE", "0"), minimum=0
         ),

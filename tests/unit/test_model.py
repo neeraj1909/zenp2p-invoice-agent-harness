@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
+from harness.config import load_settings
 from harness.model import Model
 
 
@@ -99,6 +100,28 @@ def test_extraction_sends_strict_read_only_request_and_records_usage():
         "cost_inr": pytest.approx(0.01),
         "error": None,
     }
+
+
+@pytest.mark.parametrize(("effort", "expected"), [("none", 0), ("medium", None)])
+def test_luna_sampling_defaults_follow_reasoning_effort(monkeypatch, tmp_path, effort, expected):
+    monkeypatch.setenv("LLM_BASE_URL", "https://api.openai.com/v1")
+    monkeypatch.setenv("LLM_MODEL", "gpt-6-luna")
+    monkeypatch.setenv("LLM_API_KEY", "fake-test-key")
+    monkeypatch.setenv("LLM_REASONING_EFFORT", effort)
+    monkeypatch.delenv("LLM_TEMPERATURE", raising=False)
+    config = load_settings(tmp_path / ".env")
+
+    def handle(request):
+        body = json.loads(request.content)
+        assert body["reasoning"] == {"effort": effort}
+        assert body.get("temperature") == expected
+        assert ("temperature" in body) == (expected is not None)
+        return httpx.Response(200, json=envelope([
+            {"type": "output_text", "text": json.dumps(invoice_fields())},
+        ]))
+
+    result = Model(config, transport=httpx.MockTransport(handle)).extract("test document", timeout=1)
+    assert result["data"] == invoice_fields()
 
 
 @pytest.mark.parametrize(
