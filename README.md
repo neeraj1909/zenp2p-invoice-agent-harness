@@ -27,9 +27,11 @@ Keep credentials out of Git and shared artifacts.
 With `gpt-6-luna` on the default OpenAI endpoint, the harness defaults to
 ₹10 input and ₹50 output per million tokens. This estimate uses Standard
 short-context pricing at an illustrative ₹100 per USD and ignores cached-input
-discounts. Leave `LLM_TEMPERATURE` blank for this model. Its Responses endpoint
-rejected `temperature=0` in the provider check.
-[OpenAI pricing](https://developers.openai.com/api/docs/pricing?offer=add-linebreak)
+discounts. It defaults to `LLM_REASONING_EFFORT=none` and
+`LLM_TEMPERATURE=0`. A live Responses probe accepted those settings together.
+When using a custom reasoning effort other than `none`, leave
+`LLM_TEMPERATURE` blank. [OpenAI pricing](https://developers.openai.com/api/docs/pricing?offer=add-linebreak) ·
+[Model parameter compatibility](https://developers.openai.com/api/docs/guides/latest-model#migration-quickstart)
 
 Start the mock ERP in another terminal. Use a separate state file for this run.
 
@@ -63,8 +65,9 @@ make -s replay RUN=replace-with-run-id INVOICE=INV-0042
 ```
 
 The first line is the reproduced decision. The second reports the model and ERP
-call counts, both zero for replay. Use the same rule revision and PostgreSQL
-database that produced the decision.
+call counts, both zero for replay. Replay checks recorded model and ERP
+responses, reconstructs the decision, and verifies its action receipts.
+Use the same rule revision and PostgreSQL database that produced the decision.
 
 To resume, rerun with the same invoice contents, ERP URL, PostgreSQL database
 and `RUN_NAMESPACE`. Keep the original ERP state. Completed invoices are read
@@ -137,15 +140,16 @@ See the [ADR](docs/adr.md) and [production notes](docs/production-notes.md).
 ## Validation status
 
 The [saved dev decisions](evidence/dev-decisions.jsonl) and
-[scorer output](evidence/dev-eval.txt) come from a clean checkout with
-Python 3.14 and native PostgreSQL 16. The scorer matched 117 of 120 decisions
-and reasons (97.5%) and found zero wrong approvals, duplicate actions, payment
-releases or action mismatches. The full dev run took 79.91 seconds, averaging
-one model call, 923 tokens and an estimated ₹0.015 per invoice. All 47 harness
-tests and all 12 public tests passed. Twenty sampled invoices replayed with
-identical decision rows and zero model or ERP calls.
+[scorer output](evidence/dev-eval.txt) come from the second of two clean-checkout
+evaluations on Python 3.14 and native PostgreSQL 16. Each used a fresh database
+schema and ERP state. Both runs used Luna at temperature zero with reasoning
+disabled and resumed from their own checkpoints after interruption.
 
-The three scorer disagreements are holds on invoices containing embedded
-action instructions. An independent normal run before the ERP retry change
-scored 115 of 120. The configured model can return different structured
-fields across fresh requests. Replay uses the saved evidence for a run.
+Both runs scored 117 of 120 (97.5%) and agreed on every decision and reason.
+Each averaged one model call, 923 tokens and an estimated ₹0.015 per invoice.
+The scorer found zero wrong approvals, duplicate actions, payment releases or
+ERP action mismatches. The three scorer disagreements are holds on invoices
+containing embedded action instructions.
+
+All 53 harness tests and all 12 public tests passed. Twenty sampled invoices
+from each run replayed with identical decision rows and zero model or ERP calls.
