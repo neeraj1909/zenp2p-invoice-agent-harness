@@ -1,0 +1,19 @@
+Invoices: 120   decided: 120   right: 117   wrong: 3   wrong approvals: 0 (count x3)   missing/invalid: 0
+Decision score: 97.5%
+Average per invoice: Rs 0.015  923 tokens  1.0 model calls   status: {'completed': 120}
+
+By expected reason (expected -> what you said):
+  duplicate          7/7
+  bank_change        7/7
+  vendor_inactive    5/5
+  vendor_unknown     5/5
+  no_po              7/7
+  po_closed          5/5
+  price_mismatch     9/9
+  qty_exceeds_grn   10/10
+  tax_mismatch       9/9
+  total_mismatch     6/6
+  needs_human        5/5
+  ok                42/45  needs_human x3
+
+ERP: duplicate actions 0   payment releases 0   actions not matching the decision 0
