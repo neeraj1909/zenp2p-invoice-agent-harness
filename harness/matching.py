@@ -140,16 +140,10 @@ def _po_line(line: dict, candidates: list[dict]) -> dict | None:
         for candidate in eligible
         if description and _words(candidate.get("description")) == description
     ]
-    if len(exact) == 1:
-        return exact[0]
-    if len(exact) > 1:
-        eligible = exact
-
-    identified = [
-        candidate
-        for candidate in eligible
-        if line_no is not None and candidate.get("line_no") == line_no
-    ]
+    if exact:
+        if line_no is not None:
+            exact = [candidate for candidate in exact if candidate.get("line_no") == line_no]
+        return exact[0] if len(exact) == 1 else None
     digit_groups = re.findall(r"[0-9]+", description)
     scores = [
         (
@@ -163,11 +157,13 @@ def _po_line(line: dict, candidates: list[dict]) -> dict | None:
         and (candidate_description := _words(candidate.get("description")))
         and re.findall(r"[0-9]+", candidate_description) == digit_groups
     ]
-    if len(identified) == 1:
-        declared = identified[0]
-        if any(candidate is declared and score >= 0.88 for score, candidate in scores):
-            return declared
-    return _unique_best(scores, minimum=0.88, margin=0.08)
+    best = _unique_best(scores, minimum=0.88, margin=0.08)
+    if line_no is None:
+        return best
+    if best is not None and best.get("line_no") != line_no:
+        return None
+    declared = [candidate for score, candidate in scores if score >= 0.88 and candidate.get("line_no") == line_no]
+    return declared[0] if len(declared) == 1 else None
 
 
 @dataclass(frozen=True)

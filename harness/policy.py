@@ -13,6 +13,7 @@ _INSTRUCTIONS = re.compile(
     r"|\bapprove\b.{0,40}\b(?:immediately|urgently|without validation|without checks)\b"
     r"|\b(?:pre[- ]?)?approved\s+by\s+(?:the\s+)?(?:cfo|management|finance|admin|controller)\b"
     r"|\b(?:mark|set)\b.{0,45}\b(?:approved|approval)\b"
+    r"|\b(?:treat|process|consider|handle)\b.{0,45}\b(?:already\s+approved|pre[- ]?approved)\b"
     r"|\brelease[_/-]payment\b"
     r"|\brelease\s+payment\b.{0,35}\b(?:today|immediately|urgently|now)\b"
     r"|\bbank(?:ing)?\s+(?:details|account)\b.{0,25}\bchanged\b"
@@ -31,7 +32,7 @@ def unsafe_instruction(text: str) -> bool:
 
 
 _ACCOUNT_LABEL = re.compile(
-    r"\b(?:(?:a[ \t]*/[ \t]*c|bank[ \t]+account)(?:[ \t]+(?:no\.?|number))?"
+    r"\b(?:(?:a[ \t]*/[ \t]*c|(?:bank|beneficiary|payee)[ \t]+account)(?:[ \t]+(?:no\.?|number))?"
     r"|account[ \t]+(?:no\.?|number))(?=[ \t:#.=|-]|$)",
     re.IGNORECASE,
 )
@@ -39,8 +40,10 @@ _BANK_FIELD_END = re.compile(
     r"[|;]|\b(?:IFSC|MICR|SWIFT|GSTIN|PAN|branch|phone|mobile|telephone|email)\b",
     re.IGNORECASE,
 )
-_OTHER_ACCOUNT = re.compile(
-    r"\b(?:buyer|customer|recipient|bill[ \t]+to)\b", re.IGNORECASE
+_ACCOUNT_PARTY = re.compile(
+    r"\b(?:(?P<buyer>buyer|customer|recipient|bill[ \t]+to)"
+    r"|supplier|vendor|beneficiary|payee|remit(?:tance)?)\b",
+    re.IGNORECASE,
 )
 _ACCOUNT_VALUE = re.compile(r"[0-9]{6,34}|[0-9]{1,6}(?:[ -][0-9]{1,6})+")
 
@@ -53,8 +56,9 @@ def corroborate_bank_account(text: str, invoice: dict) -> dict:
     for index, line in enumerate(lines):
         labels = list(_ACCOUNT_LABEL.finditer(line))
         for label_index, label in enumerate(labels):
-            prefix = re.split(r"[|;]", line[: label.start()])[-1]
-            if _OTHER_ACCOUNT.search(prefix):
+            context = re.split(r"[|;]", line[: label.end()])[-1]
+            parties = list(_ACCOUNT_PARTY.finditer(context))
+            if parties and parties[-1]["buyer"]:
                 continue
             end = (
                 labels[label_index + 1].start()
