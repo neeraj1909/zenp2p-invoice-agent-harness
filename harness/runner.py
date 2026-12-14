@@ -433,7 +433,7 @@ def replay(settings, run_id: str, invoice_id: str) -> dict:
         rebuilt = _facts(text.encode(), None, reads, Budget(), events, None, "")
         rebuilt["batch_duplicate"] = facts["batch_duplicate"]
         _enrich(rebuilt, reads, Budget(), None, "")
-        if rebuilt != facts or reads.pending:
+        if reads.pending or (expected_digest is not None and rebuilt != facts):
             raise ValueError("replay responses differ from the stored facts")
         facts = rebuilt
 

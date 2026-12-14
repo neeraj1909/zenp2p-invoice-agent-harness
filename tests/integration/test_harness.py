@@ -343,6 +343,16 @@ def test_cli_decisions_rerun_and_offline_replay(tmp_path, integration_database):
                    WHERE run_id = %s AND invoice_id = 'INV-0042'
                    AND kind = 'workflow' AND name = 'outcome'""", (run_id,),
             )
+            conn.execute(
+                """UPDATE harness_events SET result = result #- '{invoice,printed_bank_accounts}'
+                   WHERE run_id = %s AND invoice_id = 'INV-0042'
+                   AND kind = 'workflow' AND name = 'ready'""", (run_id,),
+            )
+        legacy = run_cli(env, "replay", "--run", run_id, "--invoice", "INV-0042")
+        assert_success(legacy, dsn)
+        assert json.loads(legacy.stdout.splitlines()[0]) == records[1]
+
+        with psycopg.connect(dsn) as conn:
             erp_removed = conn.execute(
                 """DELETE FROM harness_events WHERE run_id = %s AND invoice_id = 'INV-0042'
                    AND kind = 'tool' AND name = 'get_po'""", (run_id,),
