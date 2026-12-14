@@ -29,6 +29,15 @@ class ERPResetPending(RuntimeError):
     """An operator reset has not been confirmed in both systems."""
 
 
+def trace_digest(events: list[dict[str, Any]]) -> str:
+    evidence = [
+        event for event in events
+        if (event["kind"], event["name"]) != ("workflow", "outcome")
+    ]
+    payload = json.dumps(evidence, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
 class Store:
     def __init__(self, dsn: str):
         self.dsn = dsn
@@ -138,7 +147,8 @@ class Store:
             ).fetchone()
             if changed is not None:
                 if outcome is not None:
-                    self._append_trace(conn, run_id, invoice_id, "workflow", "outcome", {}, outcome)
+                    result = {**outcome, "trace_sha256": trace_digest(self._read_events(conn, run_id, invoice_id))}
+                    self._append_trace(conn, run_id, invoice_id, "workflow", "outcome", {}, result)
                 return
             row = conn.execute(
                 """SELECT decision = %s AS matches FROM harness_decisions

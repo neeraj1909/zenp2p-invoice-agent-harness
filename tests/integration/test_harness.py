@@ -318,6 +318,46 @@ def test_cli_decisions_rerun_and_offline_replay(tmp_path, integration_database):
         assert len(model_calls) == len(records)
         assert admin.get("/_admin/summary").raise_for_status().json() == before
 
+        # A different batch in the same ERP scope can reuse the original receipts.
+        reexport = tmp_path / "reexport.jsonl"
+        other_batch = {**env, "RUN_NAMESPACE": "reexport"}
+        assert_success(run_cli(other_batch, "run", "--invoices", str(invoices), "--out", str(reexport)), dsn)
+        reused = json.loads(reexport.read_text().splitlines()[0])
+        assert reused["run_id"] != records[0]["run_id"]
+        assert reused["actions"] == records[0]["actions"]
+        result = run_cli(other_batch, "replay", "--run", reused["run_id"], "--invoice", reused["invoice_id"])
+        assert_success(result, dsn)
+        assert json.loads(result.stdout.splitlines()[0]) == reused
+
+        model_count = len(model_calls)
+        erp_summary = admin.get("/_admin/summary").raise_for_status().json()
+        run_id = records[0]["run_id"]
+        with psycopg.connect(dsn) as conn:
+            model_removed = conn.execute(
+                """DELETE FROM harness_events WHERE run_id = %s AND invoice_id = 'INV-0002'
+                   AND kind = 'model' AND name = 'extract'""", (run_id,),
+            ).rowcount
+            # Exercise an older trace without a digest as well.
+            conn.execute(
+                """UPDATE harness_events SET result = result - 'trace_sha256'
+                   WHERE run_id = %s AND invoice_id = 'INV-0042'
+                   AND kind = 'workflow' AND name = 'outcome'""", (run_id,),
+            )
+            erp_removed = conn.execute(
+                """DELETE FROM harness_events WHERE run_id = %s AND invoice_id = 'INV-0042'
+                   AND kind = 'tool' AND name = 'get_po'""", (run_id,),
+            ).rowcount
+        assert model_removed == erp_removed == 1
+        for invoice_id, message in (
+            ("INV-0002", "replay trace is missing or changed"),
+            ("INV-0042", "replay is missing the get_po response"),
+        ):
+            result = run_cli(env, "replay", "--run", run_id, "--invoice", invoice_id)
+            assert result.returncode == 1 and not result.stdout
+            assert message in result.stderr
+        assert len(model_calls) == model_count
+        assert admin.get("/_admin/summary").raise_for_status().json() == erp_summary
+
     with psycopg.connect(dsn) as conn:
         events = conn.execute("SELECT invoice_id, kind, request, result FROM harness_events").fetchall()
     assert {(event[0], event[1]) for event in events} >= {

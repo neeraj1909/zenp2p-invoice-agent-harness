@@ -20,7 +20,8 @@ from harness.erp import ERP, ERPError, TOOLS
 from harness.matching import decide, identity, vendor_candidate
 from harness.model import Model
 from harness.policy import actions, corroborate_bank_account, unsafe_instruction
-from harness.store import IntentConflict, Store
+from harness.replay import RecordedReads, recorded_actions
+from harness.store import IntentConflict, Store, trace_digest
 
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "contract" / "decision.schema.json"
@@ -105,6 +106,8 @@ def _extract(model, text: str, budget: Budget, events: list[dict], trace) -> dic
         elif started is not None:
             result = {**started["result"], "data": None, "error": "model_interrupted"}
         else:
+            if model is None:
+                raise ValueError("replay is missing the model response")
             tokens, cost_inr = model.estimate(text, repair=repair)
             budget.check(tokens, cost_inr, model_call=True)
             request = {
@@ -263,6 +266,8 @@ def _apply(
                 )
                 action_id = receipt["id"]
                 store.record_receipt(run_id, invoice_id, slot, action_id)
+            else:
+                trace("workflow", "action_reused", {"tool": tool, "args": args, "key": key}, {"id": action_id})
             action_type, _ = TOOLS[tool].action
             summary["actions"].append(f"{action_type}:{action_id}")
         except (ERPError, IntentConflict) as error:
@@ -325,7 +330,7 @@ def _process(
             summary["elapsed_seconds"] = round(time.monotonic() - budget.started, 3)
             outcome = {k: summary[k] for k in ("actions", "status", "elapsed_seconds")}
         else:
-            summary.update(prior_outcome)
+            summary.update({key: prior_outcome[key] for key in ("actions", "status", "elapsed_seconds")})
         DECISION_SCHEMA.validate(summary)
         store.finish(run_id, invoice_id, summary, outcome=outcome)
         sys.stderr.write(json.dumps({
@@ -403,15 +408,44 @@ def _run_locked(settings, inputs, out, store, model, erp_url, run_id) -> None:
 
 
 def replay(settings, run_id: str, invoice_id: str) -> dict:
-    """Recompute a saved decision from its recorded facts and action receipts."""
+    """Recompute a saved decision using its recorded responses, without live adapters."""
     store = Store(settings.database_url)
     events, final = store.replay_state(run_id, invoice_id)
     facts = _event(events, "ready")
     outcome = _event(events, "outcome")
     if facts is None or outcome is None or final is None:
         raise ValueError("no complete trace for this run and invoice")
+    expected_digest = outcome.get("trace_sha256")
+    if expected_digest is not None and expected_digest != trace_digest(events):
+        raise ValueError("replay trace is missing or changed")
+
+    # A recorded deadline or input failure is an event from the original run.
+    # Replaying it under today's clock would invent new evidence.
+    if facts["status"] is None:
+        extraction = next(
+            (event["request"] for event in events if (event["kind"], event["name"]) == ("model", "extract")),
+            {},
+        )
+        text = extraction.get("invoice_text")
+        if not isinstance(text, str):
+            raise ValueError("replay is missing the model response")
+        reads = RecordedReads(events)
+        rebuilt = _facts(text.encode(), None, reads, Budget(), events, None, "")
+        rebuilt["batch_duplicate"] = facts["batch_duplicate"]
+        _enrich(rebuilt, reads, Budget(), None, "")
+        if rebuilt != facts or reads.pending:
+            raise ValueError("replay responses differ from the stored facts")
+        facts = rebuilt
+
     decision = _summary(run_id, invoice_id, facts)
-    decision.update(outcome)
+    plan = actions(
+        invoice_id, decision["decision"], decision["reason"], facts["invoice"],
+        facts["vendor"], facts.get("po"),
+    )
+    legacy_intents = store.intents(run_id, invoice_id) if expected_digest is None else []
+    decision["actions"] = recorded_actions(plan, events, outcome, legacy_intents)
+    decision["status"] = outcome["status"]
+    decision["elapsed_seconds"] = outcome["elapsed_seconds"]
     DECISION_SCHEMA.validate(decision)
     if decision != final:
         raise RuntimeError("replay differs from the stored decision")
